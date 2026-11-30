@@ -1,6 +1,6 @@
 // @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/web-search@0.2.0. Drift = commit rejected.
 //
-// Typed sample responses of the Polsia web proxy, for unit tests: the app's
+// Typed sample responses of the web proxy, for unit tests: the app's
 // sandbox cannot call the proxy. Same shapes as real answers (raw markdown
 // snippets, hosts with and without `www.`, HTML entities in titles, empty
 // titles, pages opening on an off-topic banner), invented text. Data and
@@ -15,7 +15,7 @@
 // - node test (`// @vitest-environment node` on the first line: `search` and
 //   `fetchPage` refuse to run where `window` exists): stub `fetch` with a wire
 //   body and its status, and mock `@/lib/env` (validated at import in node).
-//     vi.mock('@/lib/env', () => ({ env: { POLSIA_API_BASE_URL: 'https://polsia.test' } }));
+//     vi.mock('@/lib/env', () => ({ env: { DOCKETKITE_API_BASE_URL: 'https://api.example.test' } }));
 //     vi.stubGlobal('fetch', async () => Response.json(SAMPLE_PAGE_BODY));
 //     const { status, body } = SAMPLE_ERROR_RESPONSES.quotaExceeded;
 //     vi.stubGlobal('fetch', async () => Response.json(body, { status }));

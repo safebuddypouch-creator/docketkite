@@ -7,7 +7,7 @@ import { PrismaClient } from '@prisma/client';
  * Seconds a pool connection may stay idle before Prisma discards it instead of
  * reusing it (Prisma's `max_idle_connection_lifetime` URL parameter).
  *
- * WHY: a Polsia app scales to zero. Its sandbox is frozen after 10–20 s without
+ * WHY: this app scales to zero. Its sandbox is frozen after 10–20 s without
  * a request and resumed by the next one (measured 2026-10-26 on a live app). A
  * connection kept across a long freeze can be dead on resume: a query sent on it
  * gets no answer, and the other queries wait for a free connection until `P2024`

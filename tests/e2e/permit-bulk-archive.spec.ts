@@ -12,7 +12,7 @@ const fixtureContexts: BrowserContext[] = [];
 async function setSubscriptionState(email: string, state: 'inactive' | 'unavailable') {
   const digest = createHash('sha256').update(email.toLowerCase()).digest('hex');
   await writeFile(
-    `/tmp/polsia-subscription-state-${digest}.json`,
+    `/tmp/docketkite-subscription-state-${digest}.json`,
     JSON.stringify({ active: false, unavailable: state === 'unavailable', status: 'canceled' }),
     'utf8',
   );

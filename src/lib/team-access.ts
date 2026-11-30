@@ -75,7 +75,7 @@ export async function getTeamBillingState(teamId: string): Promise<{
  * roles (purchaser / project manager) and are never promoted to app admin.
  */
 async function teamHasConfiguredOwnerAdmin(teamId: string): Promise<boolean> {
-  const configuredOwnerEmail = env.POLSIA_OWNER_EMAIL?.trim().toLowerCase();
+  const configuredOwnerEmail = env.DOCKETKITE_OWNER_EMAIL?.trim().toLowerCase();
   if (!configuredOwnerEmail) return false;
   const owner = await prisma.user.findFirst({
     where: {
@@ -109,7 +109,7 @@ async function canUseOwnerTestingAccess(teamId: string, userId: string): Promise
       select: { ownerTesting: true },
     }),
   ]);
-  const configuredOwnerEmail = env.POLSIA_OWNER_EMAIL?.trim().toLowerCase();
+  const configuredOwnerEmail = env.DOCKETKITE_OWNER_EMAIL?.trim().toLowerCase();
   const configuredOwnerAdmin = Boolean(
     configuredOwnerEmail && user?.email.trim().toLowerCase() === configuredOwnerEmail,
   );

@@ -6,7 +6,7 @@ import { expect, test, type BrowserContext, type Page, type TestInfo } from '@pl
 import { tampaRecordUrl } from './permit-test-helpers';
 
 const prisma = new PrismaClient();
-const FETCH_CALL_LOG_PATH = '/tmp/polsia-portal-fetch-calls.ndjson';
+const FETCH_CALL_LOG_PATH = '/tmp/docketkite-portal-fetch-calls.ndjson';
 const fixtureUserIds: string[] = [];
 const fixtureTeamIds: string[] = [];
 const fixtureBrowserContexts: BrowserContext[] = [];

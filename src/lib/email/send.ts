@@ -1,5 +1,5 @@
 // @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/email@0.5.2. Drift = commit rejected.
-// Server-only sendEmail transport — POSTs to the Polsia email proxy. Import it from your app's
+// Server-only sendEmail transport — POSTs to the legacy email proxy (product mail uses Resend). Import it from your app's
 // OWN server route handlers (never expose a generic /api/email route). Compose subject/html/text in
 // the user-owned @/lib/email/templates, then: sendEmail({ to, ...welcomeEmail({ name }) }).
 
@@ -23,15 +23,15 @@ export interface SendEmailResult {
 }
 
 /**
- * Base of the Polsia email proxy — the injected URL with any trailing slash and any `/send`
+ * Base of the legacy email proxy — the injected URL with any trailing slash and any `/send`
  * suffix stripped, so `${proxyBaseUrl()}/<route>` addresses the whole `/api/proxy/email/*`
  * family. Exported so the sibling framework transport (`./submissions`) derives the SAME base
  * instead of re-deriving it and drifting.
  */
 export function proxyBaseUrl(): string {
-  const configured = env.POLSIA_EMAIL_PROXY_URL;
+  const configured = env.DOCKETKITE_EMAIL_PROXY_URL;
   if (!configured) {
-    throw new Error('POLSIA_EMAIL_PROXY_URL is not configured');
+    throw new Error('DOCKETKITE_EMAIL_PROXY_URL is not configured');
   }
   return configured.replace(/\/+$/, '').replace(/\/send$/, '');
 }

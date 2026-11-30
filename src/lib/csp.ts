@@ -51,7 +51,7 @@ const FORBIDDEN_SOURCE = new Set([
   "'strict-dynamic'",
 ]);
 
-// Where the file-upload module PUTs end-user files: Polsia's Cloudflare R2 S3
+// Where the file-upload module PUTs end-user files: the Cloudflare R2 S3
 // endpoint (signed URLs only work on that host, never on a custom domain).
 // Constant across every app and environment, so it lives here rather than in a
 // per-app env var. A signed URL is the only write credential; allowing the host
@@ -59,7 +59,7 @@ const FORBIDDEN_SOURCE = new Set([
 export const R2_UPLOAD_HOST = 'https://*.r2.cloudflarestorage.com';
 
 // Only the production dashboard may embed customer apps. Never allow all
-// Polsia subdomains: polsia.app and polsia.io serve untrusted customer code.
+// Platform subdomains: polsia.app and polsia.io serve untrusted customer code.
 // Keep this shared with next.config.ts for responses that skip proxy.ts.
 export const DASHBOARD_FRAME_ANCESTORS = 'https://polsia.com https://www.polsia.com';
 

@@ -1,4 +1,4 @@
-// @polsia:user-owned — direct Accela CapDetail fetch without Polsia.
+// @polsia:user-owned — direct Accela CapDetail fetch without a third-party page proxy.
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

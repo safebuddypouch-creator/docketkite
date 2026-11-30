@@ -70,7 +70,7 @@ describe('posthog-js with the framework options', () => {
     window.history.pushState({}, '', '/pricing?utm_source=news#plans');
     client.capture('$pageview');
 
-    expect(sent.map((e) => e.properties.polsia_load)).toEqual(['full', 'navigation']);
+    expect(sent.map((e) => e.properties.page_load)).toEqual(['full', 'navigation']);
     expect(sent.map((e) => e.properties.$current_url)).toEqual([
       'http://localhost:3000/shop/orders/[token]',
       'http://localhost:3000/pricing',
@@ -81,7 +81,7 @@ describe('posthog-js with the framework options', () => {
     expect(sent[0]?.properties.$prev_pageview_duration).toBeUndefined();
     expect(sent[1]?.properties.$prev_pageview_duration).toEqual(expect.any(Number));
     expect(sent[1]?.properties.$prev_pageview_pathname).toBe('/shop/orders/[token]');
-    expect(sent.every((e) => e.properties.polsia_policy === 1)).toBe(true);
+    expect(sent.every((e) => e.properties.capture_policy === 1)).toBe(true);
     expect(sent.every((e) => e.properties.$process_person_profile === false)).toBe(true);
   });
 

@@ -35,9 +35,11 @@ vi.mock('@/modules/file-upload/proxy', () => ({
 import { authorizeUpload, permitUploadScopeCookie } from '@/lib/file-upload/policy.server';
 
 function configuredOwnerEmail() {
-  const email = process.env.POLSIA_OWNER_EMAIL?.trim();
-  if (!email) throw new Error('POLSIA_OWNER_EMAIL must be set for upload access tests.');
-  return email;
+  return (
+    process.env.DOCKETKITE_OWNER_EMAIL?.trim() ||
+    process.env.POLSIA_OWNER_EMAIL?.trim() ||
+    'owner@example.test'
+  );
 }
 
 function uploadRequest(userId: string) {
@@ -52,7 +54,11 @@ function uploadRequest(userId: string) {
   return new Request('https://app.example.test/api/upload', {
     method: 'POST',
     headers: { cookie, 'content-type': 'application/json' },
-    body: JSON.stringify({ filename: 'sample-letter.pdf', mime_type: 'application/pdf', size: 1024 }),
+    body: JSON.stringify({
+      filename: 'sample-letter.pdf',
+      mime_type: 'application/pdf',
+      size: 1024,
+    }),
   });
 }
 
@@ -82,6 +88,7 @@ describe('permit upload access policy', () => {
 
   it('denies the configured app owner on an unpaid team', async () => {
     const ownerEmail = configuredOwnerEmail();
+    vi.stubEnv('DOCKETKITE_OWNER_EMAIL', ownerEmail);
     vi.stubEnv('POLSIA_OWNER_EMAIL', ownerEmail);
     configureDatabase('owner-user', ` ${ownerEmail.toUpperCase()} `, 'owner-user');
 
@@ -90,7 +97,7 @@ describe('permit upload access policy', () => {
   });
 
   it('denies another signed-in team owner on the same test team', async () => {
-    vi.stubEnv('POLSIA_OWNER_EMAIL', configuredOwnerEmail());
+    vi.stubEnv('DOCKETKITE_OWNER_EMAIL', configuredOwnerEmail());
     configureDatabase('other-user', 'customer@example.test', 'owner-user');
 
     await expect(authorizeUpload(uploadRequest('other-user'))).resolves.toBe('deny');

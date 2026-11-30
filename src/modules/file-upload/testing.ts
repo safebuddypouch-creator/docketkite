@@ -1,5 +1,5 @@
 // @polsia:framework-owned - DO NOT EDIT. Installed by polsia/modules/file-upload@0.3.1.
-// Sample answers of the upload routes, for the app's tests. Polsia storage
+// Sample answers of the upload routes, for the app's tests. Object storage
 // cannot be called while the app is built: test against these answers and
 // never invent another one. Keys, ids and URLs are fake. No env, no network:
 // safe in any test. Usage in AGENT.md (Testing).
@@ -64,7 +64,7 @@ function rejection(
   return { status, body: { error: { code, message } } };
 }
 
-/** Every answer the upload routes and Polsia's `DELETE /files/<key>` give, by name. */
+/** Every answer the upload routes and `DELETE /files/<key>` give, by name. */
 export const FILE_UPLOAD_ANSWERS = {
   /** `POST /api/upload`: the signed link the browser PUTs the bytes to. */
   mint: {
@@ -126,7 +126,7 @@ export const FILE_UPLOAD_ANSWERS = {
     'direct_upload_disabled',
     'Direct upload is disabled. Send the file to POST /upload instead.',
   ),
-  /** Polsia's `DELETE /files/<key>`: the file is gone, drop the row. */
+  /** `DELETE /files/<key>`: the file is gone, drop the row. */
   deleted: {
     status: HTTP_STATUS.ok,
     body: {
@@ -139,7 +139,7 @@ export const FILE_UPLOAD_ANSWERS = {
 } satisfies Record<string, FileUploadAnswer>;
 
 /**
- * A `fetch` stub answering `answer`, for server code that calls Polsia (a
+ * A `fetch` stub answering `answer`, for server code that calls the upload API (a
  * DELETE route). Wrap it in `vi.fn()` to assert the request it received.
  */
 export function fileUploadFetch(answer: FileUploadAnswer): typeof fetch {

@@ -3,7 +3,7 @@
 import 'server-only';
 import { PermitExportFilters } from '@/lib/contracts/permit-export';
 import { authorizeCsvExport, csvExportSources } from '@/lib/csv-export/sources.server';
-import { stripPolsiaCsvMetadata } from '@/lib/csv-export/strip-polsia-metadata';
+import { stripFrameworkCsvMetadata } from '@/lib/csv-export/strip-framework-csv-metadata';
 import { requireAuth } from '@/lib/require-auth';
 import { sameOrigin } from '@/lib/same-origin';
 import { siteUrl } from '@/lib/site';
@@ -141,7 +141,7 @@ export async function POST(request: Request) {
       ok: true,
       data: {
         ...payload.data.data,
-        csv: stripPolsiaCsvMetadata(payload.data.data.csv),
+        csv: stripFrameworkCsvMetadata(payload.data.data.csv),
         filename: 'permits.csv',
       },
     },

@@ -9,7 +9,7 @@ export const checkoutSessionQuerySchema = z.object({
 });
 
 export const verifiedPaymentSchema = z.object({
-  /** Seller proceeds recorded by Polsia after applicable fees. */
+  /** Seller proceeds recorded after applicable fees. */
   amount_usd: z.number(),
   /**
    * Buyer-paid Checkout total. Optional for platform responses predating this
@@ -140,7 +140,7 @@ export const subscriptionStatusResultSchema = z.object({
   error: z.string().optional(),
 });
 
-// -- Runtime checkout (created from app code through Polsia's proxy) ---------
+// -- Runtime checkout (created from app code through the billing proxy) ---------
 
 export const checkoutLineItemSchema = z.object({
   name: z.string().min(1),
@@ -289,7 +289,7 @@ export const paymentEventSchema = z.object({
   id: z.number(),
   /** One of `PAYMENT_EVENT_TYPES`; kept a string so a future type never breaks parsing. */
   type: z.string(),
-  /** Seller proceeds recorded by Polsia after applicable fees. */
+  /** Seller proceeds recorded after applicable fees. */
   amountUsd: z.number().nullable(),
   /** Buyer-paid Checkout total; absent/null when no gross evidence is available. */
   grossAmountUsd: z.number().nullable().optional(),

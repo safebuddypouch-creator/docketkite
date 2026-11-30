@@ -1,14 +1,14 @@
-# AGENTS.md — Polsia Next.js Template
+# AGENTS.md — DocketKite (template contract)
 
 ## What this template is
 
-You are reading the Polsia Next.js template (template id `polsia-next-v2`, package `polsia/template-next` v0.3.0, GitHub repo `Polsia-Inc/template-next`). It is a scaffold with the shadcn baseline built in: Next.js 16 App Router, React 19, Tailwind 4 CSS-first, a broad shadcn primitive set (see `.polsia/ownership.json` for the full list) + the `cn()` helper + `components.json` + a design-token theme + a next-themes ThemeProvider, Prisma 6 as the framework-native DB client, Biome, Vitest, and a configurable landing with predesigned sections.
+You are working on **DocketKite**, a customer app built on the Next.js template (template id `polsia-next-v2`, package `polsia/template-next`). It is a scaffold with the shadcn baseline built in: Next.js 16 App Router, React 19, Tailwind 4 CSS-first, a broad shadcn primitive set (see `.polsia/ownership.json` for the full list) + the `cn()` helper + `components.json` + a design-token theme + a next-themes ThemeProvider, Prisma 6 as the framework-native DB client, Biome, Vitest, and a configurable landing with predesigned sections.
 
-Customer apps are not built by hand. You — the Polsia engineering agent — mutate this template through bounded edit zones declared in `.polsia/ownership.json`, then install modules from `Polsia-Inc/modules` to add reusable capabilities such as auth, billing, email, dashboards, and analytics. The shadcn baseline ships in the template — the primitives in `src/components/ui/`, the shared header/footer, the auth and dashboard pages and the theme file `src/app/brand-theme.css` are all user-owned: compose them, rewrite them or replace them to fit the brief, and pull more primitives with `npx shadcn add`. What you keep is reliability, not the starter look — the `/`, `/dashboard`, `/admin` navigation guards, CSP-safe primitives, session/role checks and the framework-owned security files. The repo's directory shape and ownership banners are the contract that lets you edit without breaking the framework.
+Customer apps are not built by hand. You — the engineering agent — mutate this template through bounded edit zones declared in `.polsia/ownership.json`, then install modules from the modules catalog to add reusable capabilities such as auth, billing, email, dashboards, and analytics. The shadcn baseline ships in the template — the primitives in `src/components/ui/`, the shared header/footer, the auth and dashboard pages and the theme file `src/app/brand-theme.css` are all user-owned: compose them, rewrite them or replace them to fit the brief, and pull more primitives with `npx shadcn add`. What you keep is reliability, not the starter look — the `/`, `/dashboard`, `/admin` navigation guards, CSP-safe primitives, session/role checks and the framework-owned security files. The repo's directory shape and ownership banners are the contract that lets you edit without breaking the framework.
 
 The human `README.md` describes the template for developers. This file is for you. Read it before doing anything else.
 
-## You are operating on a Polsia v2 customer app
+## You are operating on a DocketKite customer app
 
 If you are reading this file, the dispatcher routed this task to engineering-agent-v2 because the `engineering-agent-v2` PostHog flag is enabled for the customer's org and the repo's `.polsia/installed.json` template id is `polsia-next-v2`. Before any action, read three state files:
 
@@ -78,7 +78,7 @@ Custom code is for app-specific work that no module covers. Create new files onl
 - React hooks: `src/hooks/use-<feature>.ts` (agent-authored hooks are app-owned).
 - Next.js config tweaks (remote image hosts, package-level options): `next.user-config.ts` — the user-owned companion that `next.config.ts` imports + merges; never edit `next.config.ts` itself.
 - Browser features (microphone/camera/geolocation): flip them on in `appCapabilities` in `next.user-config.ts`. Default is OFF — the app can't even prompt, so audio/video recording never starts (this is the usual cause of "recording won't start" / "getUserMedia blocked"). `true` emits `<feature>=(self)`; the browser's own permission prompt is still the gate. Leave unused features OFF (audits flag unused device permissions). `browsing-topics` is not exposed.
-- Third-party origins in the CSP (embed Stripe/YouTube/reCAPTCHA, call another API/WebSocket, load external media/fonts): add the EXACT origins to `cspExtraSources` in `next.user-config.ts` (`frameSrc`/`connectSrc`/`mediaSrc`/`fontSrc`/`imgSrc`). Default empty = same-origin only, except images and `<audio>`/`<video>`, which load from any `https:` host (Polsia media URLs included). Wildcards and `script-src`/`style-src` are deliberately not openable: the strict script-src stays the XSS rampart.
+- Third-party origins in the CSP (embed Stripe/YouTube/reCAPTCHA, call another API/WebSocket, load external media/fonts): add the EXACT origins to `cspExtraSources` in `next.user-config.ts` (`frameSrc`/`connectSrc`/`mediaSrc`/`fontSrc`/`imgSrc`). Default empty = same-origin only, except images and `<audio>`/`<video>`, which load from any `https:` host (platform media URLs included). Wildcards and `script-src`/`style-src` are deliberately not openable: the strict script-src stays the XSS rampart.
 - Next.js config PLUGINS that must wrap the whole config (next-intl's `createNextIntlPlugin`, `withSentryConfig`, `@next/mdx`, bundle-analyzer): add the wrapper to `userConfigPlugins` in `next.user-config.ts`. `next.config.ts` composes them and RE-ASSERTS the security headers afterward, so you get the plugin without touching framework config. For i18n, install the `i18n` module (it ships the request config + provider) and add its plugin to `userConfigPlugins` per the module's `AGENT.md`.
 
 Most of these directories do not exist in the scaffold; you create them. They are user-owned by virtue of being outside every framework_owned and shared pattern in `ownership.json`. Add a `// @polsia:user-owned` banner at the top of new comment-capable source files as reader guidance; the ownership map controls validation.
@@ -245,10 +245,10 @@ npm run test         # vitest run
 **Env at dev/build time.** `next.config.ts` eagerly loads `src/lib/env.ts`, whose
 schema REQUIRES `DATABASE_URL` and `NEXT_PUBLIC_APP_URL`. Validation runs at
 config load, so `npm run dev` and `npm run build` **fail fast** with `Invalid
-environment variables` on a clone Polsia hasn't injected into. To run locally,
+environment variables` on a clone the platform hasn't injected into. To run locally,
 either set a real `DATABASE_URL` in `.env.local` **or** prefix the command with
 `SKIP_ENV_VALIDATION=1` (e.g. `SKIP_ENV_VALIDATION=1 npm run build`).
-`typecheck`/`lint`/`test` need no env. In production Polsia injects the vars — do
+`typecheck`/`lint`/`test` need no env. In production the platform injects the vars — do
 NOT weaken the schema to make a local build pass.
 
 **CI runs the same four commands** (`.github/workflows/ci.yml`, on every push and
@@ -273,7 +273,7 @@ Because Server Actions cannot be disabled by config and the deploy build gate re
 
 ## Deploy manifest — `polsia.toml`
 
-`polsia.toml` (repo root) is the deploy manifest Polsia's pipeline reads server-side at the deployed commit. It declares `build`, `start`, `healthcheck_path`, `port_env_var`, the `[env]` sources resolved at setup (e.g. `DATABASE_URL = { source = "rdbms" }`), and any `[[crons]]`. Confirmed absence or invalid fields use platform defaults; a read failure or unavailable capture for the deployed commit blocks deployment rather than guessing the startup command. Keep the verified build/health/port values and default schema-only startup unchanged except for the reviewed adoption below; preserve existing custom settings and crons.
+`polsia.toml` (repo root) is the deploy manifest the pipeline reads server-side at the deployed commit. It declares `build`, `start`, `healthcheck_path`, `port_env_var`, the `[env]` sources resolved at setup (e.g. `DATABASE_URL = { source = "rdbms" }`), and any `[[crons]]`. Confirmed absence or invalid fields use platform defaults; a read failure or unavailable capture for the deployed commit blocks deployment rather than guessing the startup command. Keep the verified build/health/port values and default schema-only startup unchanged except for the reviewed adoption below; preserve existing custom settings and crons.
 
 **Migration-backed module adoption:** for a service-intake installation, first confirm the module prerequisites are satisfied, then follow [README — Database rollout](README.md#database-rollout). Review migration history and the database baseline; for an existing database, back it up and verify the transition and row preservation on a restored copy before explicitly committing the migration-first `start` command in this app-owned manifest. Preserve that command and migration history on later deployments.
 

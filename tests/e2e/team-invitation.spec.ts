@@ -5,7 +5,7 @@ import { PrismaClient } from '@prisma/client';
 import { expect, test, type BrowserContext, type Page, type TestInfo } from '@playwright/test';
 
 const prisma = new PrismaClient();
-const capturedEmailsPath = '/tmp/polsia-team-invitation-emails.ndjson';
+const capturedEmailsPath = '/tmp/docketkite-team-invitation-emails.ndjson';
 const fixtureUserIds: string[] = [];
 const fixtureTeamIds: string[] = [];
 const fixtureContexts: BrowserContext[] = [];

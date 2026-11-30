@@ -15,7 +15,7 @@ import {
 import { tampaRecordUrl } from './permit-test-helpers';
 
 const prisma = new PrismaClient();
-const EMAIL_CAPTURE_PATH = '/tmp/polsia-permit-status-email-capture.ndjson';
+const EMAIL_CAPTURE_PATH = '/tmp/docketkite-permit-status-email-capture.ndjson';
 const fixtureTeamIds: string[] = [];
 const fixtureUserIds: string[] = [];
 const fixtureContexts: BrowserContext[] = [];
@@ -52,7 +52,7 @@ async function interruptionEmailsForPermit(permitId: string): Promise<CapturedEm
 }
 
 async function recordedPortalFetchesFor(sourceUrl: string): Promise<number> {
-  const contents = await readFile('/tmp/polsia-portal-fetch-calls.ndjson', 'utf8').catch(
+  const contents = await readFile('/tmp/docketkite-portal-fetch-calls.ndjson', 'utf8').catch(
     (error: unknown) => {
       if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return '';
       throw error;
@@ -86,7 +86,7 @@ async function openSignedInWorkspace(
     stdio: 'pipe',
   });
   const context = await browser.newContext({
-    storageState: credentials?.storageStatePath ?? '/tmp/polsia-auth.json',
+    storageState: credentials?.storageStatePath ?? '/tmp/docketkite-auth.json',
   });
   fixtureContexts.push(context);
   const page = await context.newPage();
@@ -683,7 +683,7 @@ test('paid team members can check a public City status and retain a separate man
 
   const memberBEmail = `qa-permit-cross-team-${randomBytes(8).toString('hex')}@example.test`;
   const memberBPassword = `Qa-${randomBytes(12).toString('hex')}-9a`;
-  const memberBStorage = `/tmp/polsia-cross-team-${randomBytes(8).toString('hex')}.json`;
+  const memberBStorage = `/tmp/docketkite-cross-team-${randomBytes(8).toString('hex')}.json`;
   const { page: memberBPage, userId: memberBUserId } = await openSignedInWorkspace(
     browser,
     origin,
@@ -1161,7 +1161,7 @@ test('locked billing states deny portal history and checks without City reads or
     const credentials = {
       email,
       password: `Qa-${randomBytes(12).toString('hex')}-9a`,
-      storageStatePath: `/tmp/polsia-locked-billing-${randomUUID()}.json`,
+      storageStatePath: `/tmp/docketkite-locked-billing-${randomUUID()}.json`,
     };
     const owner = await openSignedInWorkspace(browser, origin, credentials);
     fixtureUserIds.push(owner.userId);

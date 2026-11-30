@@ -2,7 +2,7 @@
 //
 // Legacy cursor helper. Team checkout is fulfilled by the Stripe webhook
 // (`/api/stripe/webhook`), which verifies STRIPE_WEBHOOK_SECRET. This helper
-// no longer calls Polsia.
+// no longer calls a billing proxy.
 //
 // Wire the cursor to durable storage (a one-row Prisma model works):
 //

@@ -3,7 +3,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PolsiaAnalytics } from '@/components/polsia-analytics';
+import { SiteAnalytics } from '@/components/polsia-analytics';
 
 const sdk = { init: vi.fn(), capture: vi.fn() };
 const route = vi.hoisted(() => ({ pathname: '/' }));
@@ -58,7 +58,7 @@ afterEach(() => {
 
 /** The tracker, loaded against the current `posthog-js` mock. */
 async function loadTracker() {
-  return (await import('@/components/polsia-posthog')).PolsiaPosthog;
+  return (await import('@/components/polsia-posthog')).SitePosthog;
 }
 
 /** Lets the idle callback, the dynamic import and its promise settle. */
@@ -68,16 +68,16 @@ async function settle() {
   });
 }
 
-describe('PolsiaPosthog', () => {
+describe('SitePosthog', () => {
   it('starts the SDK after first paint on its own instance and sends the full load', async () => {
-    const PolsiaPosthog = await loadTracker();
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
+    const SitePosthog = await loadTracker();
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
     await settle();
 
     expect(sdk.init).toHaveBeenCalledTimes(1);
     const [token, options, instance] = sdk.init.mock.calls[0] ?? [];
     expect(token).toBe('phc_customerApps123');
-    expect(instance).toBe('polsia');
+    expect(instance).toBe('docketkite');
     expect(options).toMatchObject({
       api_host: 'https://ingest.example.com',
       capture_pageview: false,
@@ -86,33 +86,33 @@ describe('PolsiaPosthog', () => {
   });
 
   it('sends one page view per pathname change, none for a re-render on the same path', async () => {
-    const PolsiaPosthog = await loadTracker();
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
+    const SitePosthog = await loadTracker();
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
     await settle();
 
     route.pathname = '/pricing';
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
     route.pathname = '/about';
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
 
     expect(sdk.capture).toHaveBeenCalledTimes(3);
   });
 
   it('sends the full load only once when the visitor navigated before the SDK started', async () => {
-    const PolsiaPosthog = await loadTracker();
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
+    const SitePosthog = await loadTracker();
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
     route.pathname = '/pricing';
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
     await settle();
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
 
     expect(sdk.capture).toHaveBeenCalledTimes(1);
   });
 
   it('does not start when unmounted before the browser is idle', async () => {
-    const PolsiaPosthog = await loadTracker();
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
+    const SitePosthog = await loadTracker();
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
     act(() => root.unmount());
     root = createRoot(document.createElement('div'));
     await settle();
@@ -128,7 +128,7 @@ describe('PolsiaPosthog', () => {
     await act(async () =>
       root.render(
         <>
-          <PolsiaAnalytics slug="acme" base="https://polsia.com" />
+          <SiteAnalytics slug="acme" base="https://analytics.example.test" />
           <Unloadable {...CAPTURE} />
         </>,
       ),
@@ -137,18 +137,18 @@ describe('PolsiaPosthog', () => {
 
     expect(sdk.init).not.toHaveBeenCalled();
     expect(pixels).toHaveLength(1);
-    expect(pixels[0]).toMatch(/^https:\/\/polsia\.com\/api\/beacon\/pixel\?s=acme&v=/);
+    expect(pixels[0]).toMatch(/^https:\/\/analytics\.example\.test\/api\/beacon\/pixel\?s=acme&v=/);
   });
 
   it('keeps the page working when the SDK throws, on start or on a navigation', async () => {
     sdk.capture.mockImplementation(() => {
       throw new Error('quota exceeded');
     });
-    const PolsiaPosthog = await loadTracker();
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
+    const SitePosthog = await loadTracker();
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
     await settle();
     route.pathname = '/pricing';
-    await act(async () => root.render(<PolsiaPosthog {...CAPTURE} />));
+    await act(async () => root.render(<SitePosthog {...CAPTURE} />));
 
     expect(sdk.capture).toHaveBeenCalledTimes(2);
   });
@@ -157,7 +157,7 @@ describe('PolsiaPosthog', () => {
 describe('root layout', () => {
   async function renderShell() {
     vi.doMock('@/components/polsia-posthog', () => ({
-      PolsiaPosthog: (props: object) => <i data-posthog={JSON.stringify(props)} />,
+      SitePosthog: (props: object) => <i data-posthog={JSON.stringify(props)} />,
     }));
     const { default: RootLayout } = await import('@/app/layout');
     const tree = await RootLayout({ children: <main>Page</main> });
@@ -172,8 +172,8 @@ describe('root layout', () => {
   });
 
   it('stays off when an ingestion host and app id are present', async () => {
-    vi.stubEnv('POLSIA_ANALYTICS_POSTHOG_HOST', CAPTURE.host);
-    vi.stubEnv('POLSIA_ANALYTICS_APP_ID', CAPTURE.appId);
+    vi.stubEnv('DOCKETKITE_ANALYTICS_POSTHOG_HOST', CAPTURE.host);
+    vi.stubEnv('DOCKETKITE_ANALYTICS_APP_ID', CAPTURE.appId);
     expect(await renderShell()).toBeUndefined();
   });
 });

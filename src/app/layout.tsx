@@ -7,8 +7,8 @@ import { headers } from 'next/headers';
 import { GlobalMounts } from '@/components/custom/global-mounts';
 import { HeadContent } from '@/components/custom/head-content';
 import { SiteFooter, SiteNav } from '@/components/custom/site-nav';
-import { PolsiaAnalytics } from '@/components/polsia-analytics';
-import { PolsiaPosthog } from '@/components/polsia-posthog';
+import { SiteAnalytics } from '@/components/polsia-analytics';
+import { SitePosthog } from '@/components/polsia-posthog';
 import { AppProviders } from '@/components/providers';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
@@ -58,18 +58,19 @@ export const viewport: Viewport = { ...viewportConfig };
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Next.js 16: headers() is async. Reading it opts the route into dynamic
   // rendering (per-request) — required for the per-request CSP nonce.
-  // POLSIA_STATIC_CHECK is a BUILD-ONLY escape hatch for Polsia's in-sandbox
-  // render gate: when set, skip the nonce read so routes stay statically
+  // DOCKETKITE_STATIC_CHECK is a BUILD-ONLY escape hatch for the in-sandbox
+  // render gate (legacy POLSIA_STATIC_CHECK still accepted): when set, skip the nonce read so routes stay statically
   // prerenderable and `next build` render-checks every route (catching SSR
   // throws a normal dynamic build never surfaces). It is NEVER set on the real
   // deploy build, so production keeps the per-request nonce + dynamic rendering
   // unchanged (SEO/CSP identical).
-  const nonce = process.env.POLSIA_STATIC_CHECK
-    ? undefined
-    : ((await headers()).get('x-nonce') ?? undefined);
+  const nonce =
+    (process.env.DOCKETKITE_STATIC_CHECK ?? process.env.POLSIA_STATIC_CHECK)
+      ? undefined
+      : ((await headers()).get('x-nonce') ?? undefined);
   // Visitor beacon: deploy-injected app slug + per-env platform base.
-  const analyticsSlug = process.env.POLSIA_ANALYTICS_SLUG;
-  const analyticsBase = process.env.POLSIA_API_BASE_URL;
+  const analyticsSlug = process.env.DOCKETKITE_ANALYTICS_SLUG ?? process.env.POLSIA_ANALYTICS_SLUG;
+  const analyticsBase = process.env.DOCKETKITE_API_BASE_URL ?? process.env.POLSIA_API_BASE_URL;
   // Visitor page views in PostHog: deploy-injected only while the company's capture is on.
   const posthogCapture = posthogCaptureFromEnv(process.env);
 
@@ -107,8 +108,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {/* Root/global mounts (Cmd+K palette, global listeners, overlays) — edit global-mounts.tsx, not this file. */}
             <GlobalMounts />
           </AppProviders>
-          {analyticsSlug ? <PolsiaAnalytics slug={analyticsSlug} base={analyticsBase} /> : null}
-          {posthogCapture ? <PolsiaPosthog {...posthogCapture} /> : null}
+          {analyticsSlug ? <SiteAnalytics slug={analyticsSlug} base={analyticsBase} /> : null}
+          {posthogCapture ? <SitePosthog {...posthogCapture} /> : null}
         </ThemeProvider>
       </body>
     </html>

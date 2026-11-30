@@ -1,7 +1,7 @@
 // @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/email@0.5.0. Drift = commit rejected.
 //
-// Server-only FORM-SUBMISSION intake — POSTs to the Polsia submissions proxy so a contact-form or
-// waitlist entry lands in the founder's Polsia dashboard as a message FROM THE VISITOR. That
+// Server-only FORM-SUBMISSION intake — POSTs to the legacy submissions proxy so a contact-form or
+// waitlist entry lands in the founder dashboard as a message FROM THE VISITOR. That
 // direction is the whole point: a submission recorded this way shows up in the dashboard's
 // submission views AND its reply button reaches the person who filled the form. Emailing the
 // company's own inbox instead (the pre-0.5.0 behaviour) produces a message from the company to

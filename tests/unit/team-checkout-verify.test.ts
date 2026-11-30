@@ -340,7 +340,7 @@ describe('team hosted checkout verification', () => {
       order: verifiedOrder(),
     });
     mocks.getSubscriptionStatus.mockRejectedValue(
-      new Error('Polsia billing API request failed: 401 authorization_failed'),
+      new Error('Billing API request failed: 401 authorization_failed'),
     );
 
     const response = await POST(post());

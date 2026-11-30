@@ -6,13 +6,13 @@ import { z } from 'zod';
 
 const MAX_NAME_LENGTH = 255;
 
-/** Where Polsia stores a file: `public` (absent) has a permanent URL, `private` only signed links. */
+/** Where storage keeps a file: `public` (absent) has a permanent URL, `private` only signed links. */
 export const FileVisibility = {
   Public: 'public',
   Private: 'private',
 } as const;
 
-/** Query of a download link, `?download=true&filename=<name>`, as Polsia's `GET /files/<key>` reads it. */
+/** Query of a download link, `?download=true&filename=<name>`, as `GET /files/<key>` reads it. */
 export const DownloadQuery = {
   Download: 'download',
   On: 'true',
@@ -40,7 +40,7 @@ export const UploadConfirmRequest = z.object({
   upload_id: z.string().min(1),
 });
 
-/** File record returned once Polsia has verified and registered the upload. */
+/** File record returned once storage has verified and registered the upload. */
 export const UploadedFile = z.object({
   id: z.number(),
   key: z.string(),
@@ -66,7 +66,7 @@ export const PrivateFile = z.object({
   created_at: z.string(),
 });
 
-/** Response of `POST /api/upload/confirm` for a private upload: Polsia says it stored it privately. */
+/** Response of `POST /api/upload/confirm` for a private upload: storage confirms it is private. */
 export const PrivateConfirmResponse = z.object({
   success: z.literal(true),
   file: PrivateFile.extend({
@@ -75,7 +75,7 @@ export const PrivateConfirmResponse = z.object({
   }),
 });
 
-/** Error envelope shared by Polsia and the app's own route handlers. */
+/** Error envelope shared by storage and the app's own route handlers. */
 export const UploadErrorBody = z.object({
   error: z.object({
     code: z.string(),

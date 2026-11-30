@@ -1,4 +1,4 @@
-// @polsia:user-owned — store permit letter bytes in Postgres (no Polsia R2).
+// @polsia:user-owned — store permit letter bytes in Postgres (no external object store).
 import 'server-only';
 import { NextResponse } from 'next/server';
 import {

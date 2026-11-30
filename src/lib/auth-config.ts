@@ -115,7 +115,7 @@ export const authConfig: BetterAuthOptions = {
           // An unverified squat on the configured owner address blocks the real
           // mailbox from signing up (unique email). Clear only unverified rows so
           // a verified owner account is never removed.
-          const ownerEmail = env.POLSIA_OWNER_EMAIL?.trim().toLowerCase();
+          const ownerEmail = env.DOCKETKITE_OWNER_EMAIL?.trim().toLowerCase();
           const signupEmail = user.email.trim().toLowerCase();
           if (ownerEmail && signupEmail === ownerEmail) {
             await prisma.user.deleteMany({

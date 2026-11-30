@@ -21,7 +21,7 @@ export const authClient = createAuthClient({
   plugins: [adminClient()],
   fetchOptions: {
     onRequest(context) {
-      // Marks Polsia preview requests; api/auth/[...all]/route.ts partitions their cookies.
+      // Marks platform preview requests; api/auth/[...all]/route.ts partitions their cookies.
       if (isCrossOriginIframe() && !controlledByServiceWorker()) {
         context.headers.set('x-polsia-preview-iframe', '1');
       }

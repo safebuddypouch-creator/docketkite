@@ -105,7 +105,7 @@ async function setSubscriptionState(
 ) {
   const digest = createHash('sha256').update(email.toLowerCase()).digest('hex');
   await writeFile(
-    `/tmp/polsia-subscription-state-${digest}.json`,
+    `/tmp/docketkite-subscription-state-${digest}.json`,
     JSON.stringify({
       active: active === true,
       unavailable: active === 'unavailable',
@@ -150,7 +150,7 @@ async function setCheckoutCustomerEmail(sessionId: string, email: string) {
 }
 
 async function emailSendCountFor(recipients: string[]) {
-  const raw = await readFile('/tmp/polsia-email-send-audit.ndjson', 'utf8').catch(() => '');
+  const raw = await readFile('/tmp/docketkite-email-send-audit.ndjson', 'utf8').catch(() => '');
   const recipientSet = new Set(recipients.map((recipient) => recipient.toLowerCase()));
   return raw
     .split('\n')
@@ -188,7 +188,7 @@ async function expectHostedCheckout(page: Page, origin: string, teamId: string) 
   });
   expect(purchaser?.email).toBeTruthy();
   const checkoutRequest = JSON.parse(
-    await readFile(`/tmp/polsia-team-checkout-${teamId}.json`, 'utf8'),
+    await readFile(`/tmp/docketkite-team-checkout-${teamId}.json`, 'utf8'),
   ) as HostedCheckoutRequest;
   expect(checkoutRequest.amount).toBe(299);
   expect(checkoutRequest.recurring?.interval).toBe('month');
@@ -801,7 +801,7 @@ test('team dashboard counts and status links use only the selected team saved st
 ) => {
   const origin = new URL(baseURL ?? 'http://localhost:3000').origin;
   const { userId, email } = await signUp(page, origin);
-  expect(email.toLowerCase()).not.toBe(process.env.POLSIA_OWNER_EMAIL?.toLowerCase());
+  expect(email.toLowerCase()).not.toBe((process.env.DOCKETKITE_OWNER_EMAIL ?? process.env.POLSIA_OWNER_EMAIL)?.toLowerCase());
 
   const createPaidTeam = async (name: string) => {
     const team = await prisma.teamSpace.create({

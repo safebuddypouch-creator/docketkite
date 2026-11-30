@@ -15,7 +15,7 @@ const subscriptionStatePaths: string[] = [];
 async function createProjectManagerAccount(browser: Browser, origin: string) {
   const email = `qa-permit-retry-manager-${randomUUID()}@example.test`;
   const password = `Qa-${randomUUID()}-9a`;
-  const storageStatePath = `/tmp/polsia-permit-retry-manager-${randomUUID()}.json`;
+  const storageStatePath = `/tmp/docketkite-permit-retry-manager-${randomUUID()}.json`;
   execFileSync(
     'node',
     [
@@ -98,7 +98,7 @@ test('only a paid team owner can retry an interrupted permit check and a failure
   const origin = new URL(baseURL ?? 'http://localhost:3000').origin;
   const email = `qa-permit-retry-${randomUUID()}@example.test`;
   const subscriptionDigest = createHash('sha256').update(email.toLowerCase()).digest('hex');
-  const subscriptionStatePath = `/tmp/polsia-subscription-state-${subscriptionDigest}.json`;
+  const subscriptionStatePath = `/tmp/docketkite-subscription-state-${subscriptionDigest}.json`;
   subscriptionStatePaths.push(subscriptionStatePath);
   await writeFile(
     subscriptionStatePath,
@@ -106,7 +106,7 @@ test('only a paid team owner can retry an interrupted permit check and a failure
     'utf8',
   );
   const password = `Qa-${randomUUID()}-9a`;
-  const storageStatePath = `/tmp/polsia-permit-retry-${randomUUID()}.json`;
+  const storageStatePath = `/tmp/docketkite-permit-retry-${randomUUID()}.json`;
   execFileSync(
     'node',
     [
@@ -253,7 +253,7 @@ test('only a paid team owner can retry an interrupted permit check and a failure
     message: 'The public City record page could not be read.',
     sourceUrl,
   });
-  const recordedFetches = (await readFile('/tmp/polsia-portal-fetch-calls.ndjson', 'utf8'))
+  const recordedFetches = (await readFile('/tmp/docketkite-portal-fetch-calls.ndjson', 'utf8'))
     .split('\n')
     .filter(Boolean)
     .map((line) => JSON.parse(line) as { url: string; waitMs: number });
@@ -336,7 +336,7 @@ test('only a paid team owner can retry an interrupted permit check and a failure
   expect(managerHistory.status()).toBe(200);
   expect(await managerHistory.json()).toMatchObject({ canRetry: false });
   const countRecordedFetchesForSource = async () => {
-    const contents = await readFile('/tmp/polsia-portal-fetch-calls.ndjson', 'utf8');
+    const contents = await readFile('/tmp/docketkite-portal-fetch-calls.ndjson', 'utf8');
     return contents
       .split('\n')
       .filter(Boolean)

@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/env', () => ({
   env: {
-    POLSIA_OWNER_EMAIL: 'owner@example.test',
-    POLSIA_OWNER_ACCESS_CODE: 'correct-horse-battery',
+    DOCKETKITE_OWNER_EMAIL: 'owner@example.test',
+    DOCKETKITE_OWNER_ACCESS_CODE: 'correct-horse-battery',
   },
 }));
 

@@ -1,4 +1,4 @@
-// @polsia:user-owned — Resend deliverEmail without Polsia proxy.
+// @polsia:user-owned — Resend deliverEmail without a legacy email proxy.
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
