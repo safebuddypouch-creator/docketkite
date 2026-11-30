@@ -20,7 +20,7 @@ function ownerPassword(): string {
   }
   return password;
 }
-const EMAIL_CAPTURE_PATH = '/tmp/polsia-permit-status-email-capture.ndjson';
+const EMAIL_CAPTURE_PATH = '/tmp/docketkite-permit-status-email-capture.ndjson';
 
 interface CapturedEmail {
   to: string;
@@ -70,8 +70,8 @@ async function signInNewAccount(page: Page, origin: string, email: string, name:
 }
 
 async function signInConfiguredOwner(page: Page, origin: string) {
-  const email = process.env.POLSIA_OWNER_EMAIL?.trim().toLowerCase();
-  if (!email) throw new Error('POLSIA_OWNER_EMAIL must identify the synthetic test owner.');
+  const email = (process.env.DOCKETKITE_OWNER_EMAIL ?? process.env.POLSIA_OWNER_EMAIL)?.trim().toLowerCase();
+  if (!email) throw new Error('DOCKETKITE_OWNER_EMAIL (or legacy POLSIA_OWNER_EMAIL) must identify the synthetic test owner.');
 
   const signup = await page.request.post(`${origin}/api/auth/sign-up/email`, {
     headers: { origin },
@@ -158,7 +158,7 @@ test.afterAll(async () => {
 
 async function setSubscriptionState(email: string, active: boolean) {
   const digest = createHash('sha256').update(email.toLowerCase()).digest('hex');
-  const path = `/tmp/polsia-subscription-state-${digest}.json`;
+  const path = `/tmp/docketkite-subscription-state-${digest}.json`;
   subscriptionStatePaths.push(path);
   await writeFile(
     path,
@@ -172,8 +172,8 @@ test('the configured owner can test without checkout while customer teams stay g
   testInfo: TestInfo,
 ) => {
   const origin = new URL(baseURL ?? 'http://localhost:3000').origin;
-  const ownerEmail = process.env.POLSIA_OWNER_EMAIL?.trim().toLowerCase();
-  if (!ownerEmail) throw new Error('POLSIA_OWNER_EMAIL must identify the synthetic test owner.');
+  const ownerEmail = (process.env.DOCKETKITE_OWNER_EMAIL ?? process.env.POLSIA_OWNER_EMAIL)?.trim().toLowerCase();
+  if (!ownerEmail) throw new Error('DOCKETKITE_OWNER_EMAIL (or legacy POLSIA_OWNER_EMAIL) must identify the synthetic test owner.');
   const ownerId = await signInConfiguredOwner(page, origin);
   expect(await prisma.teamMembership.count({ where: { userId: ownerId } })).toBe(0);
   expect(await prisma.teamSpace.count({ where: { createdByUserId: ownerId } })).toBe(0);

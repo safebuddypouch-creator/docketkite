@@ -31,9 +31,13 @@ import { DASHBOARD_FRAME_ANCESTORS } from './src/lib/csp';
 // Builds the Permissions-Policy value from appCapabilities (relative path: @/ won't resolve here).
 import { buildPermissionsPolicy } from './src/lib/permissions-policy';
 
-// Polsia-platform image hosts (e.g. the R2 asset bucket), injected per-deploy as
-// POLSIA_IMAGE_REMOTE_HOSTS — comma-separated hostnames, Next wildcard syntax OK.
-const polsiaRemotePatterns = (process.env.POLSIA_IMAGE_REMOTE_HOSTS ?? '')
+// Optional image hosts injected per-deploy as DOCKETKITE_IMAGE_REMOTE_HOSTS
+// (legacy POLSIA_IMAGE_REMOTE_HOSTS still accepted) — comma-separated hostnames.
+const imageRemotePatterns = (
+  process.env.DOCKETKITE_IMAGE_REMOTE_HOSTS ??
+  process.env.POLSIA_IMAGE_REMOTE_HOSTS ??
+  ''
+)
   .split(',')
   .map((hostname) => hostname.trim())
   .filter(Boolean)
@@ -63,10 +67,10 @@ const nextConfig: NextConfig = {
 
   // Image security.
   images: {
-    // Polsia-platform hosts (deploy-injected) + user hosts from next.user-config.ts;
+    // Deploy-injected image hosts (deploy-injected) + user hosts from next.user-config.ts;
     // modules append in the slot below.
     remotePatterns: [
-      ...polsiaRemotePatterns,
+      ...imageRemotePatterns,
       ...userRemotePatterns,
       // @polsia:slot images_remote_patterns start
       // Modules append remote image patterns here at install time. The

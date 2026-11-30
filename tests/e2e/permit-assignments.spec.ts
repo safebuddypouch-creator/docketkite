@@ -802,7 +802,7 @@ test('a verified $299 checkout stays locked until the team subscription is activ
   const owner = await signIn(page, origin, inactiveEmail, 'Inactive Subscription Owner');
   const inactiveDigest = createHash('sha256').update(inactiveEmail.toLowerCase()).digest('hex');
   writeFileSync(
-    `/tmp/polsia-subscription-state-${inactiveDigest}.json`,
+    `/tmp/docketkite-subscription-state-${inactiveDigest}.json`,
     JSON.stringify({ active: false, unavailable: false, status: 'canceled' }),
   );
   const team = await prisma.teamSpace.create({
@@ -857,7 +857,7 @@ test('a verified $299 checkout stays locked until the team subscription is activ
   await prisma.user.update({ where: { id: owner.userId }, data: { email: activeEmail } });
   const activeDigest = createHash('sha256').update(activeEmail.toLowerCase()).digest('hex');
   writeFileSync(
-    `/tmp/polsia-subscription-state-${activeDigest}.json`,
+    `/tmp/docketkite-subscription-state-${activeDigest}.json`,
     JSON.stringify({ active: true, unavailable: false, status: 'active' }),
   );
   const activeSearch = await page.request.get(

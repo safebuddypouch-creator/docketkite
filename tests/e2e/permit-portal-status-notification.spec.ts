@@ -11,8 +11,8 @@ import { TeamStatusAlertRecipientsResponse } from '@/lib/contracts/team-status-a
 import { tampaRecordUrl } from './permit-test-helpers';
 
 const prisma = new PrismaClient();
-const EMAIL_CAPTURE_PATH = '/tmp/polsia-permit-status-email-capture.ndjson';
-const PORTAL_FETCH_CAPTURE_PATH = '/tmp/polsia-portal-fetch-calls.ndjson';
+const EMAIL_CAPTURE_PATH = '/tmp/docketkite-permit-status-email-capture.ndjson';
+const PORTAL_FETCH_CAPTURE_PATH = '/tmp/docketkite-portal-fetch-calls.ndjson';
 const fixtureTeamIds: string[] = [];
 const fixtureUserIds: string[] = [];
 const fixtureContexts: BrowserContext[] = [];
@@ -64,7 +64,7 @@ async function createFixtureUser(email: string, name: string): Promise<string> {
 async function setSubscriptionState(email: string, active: boolean | 'unavailable') {
   const digest = createHash('sha256').update(email.toLowerCase()).digest('hex');
   await writeFile(
-    `/tmp/polsia-subscription-state-${digest}.json`,
+    `/tmp/docketkite-subscription-state-${digest}.json`,
     JSON.stringify({ active: active === true, unavailable: active === 'unavailable' }),
     'utf8',
   );
@@ -77,7 +77,7 @@ async function openSignedInAccount(
   name: string,
 ): Promise<{ page: Page; userId: string; email: string }> {
   const password = `Qa-${randomUUID()}-9a`;
-  const storageStatePath = `/tmp/polsia-portal-transition-${randomUUID()}.json`;
+  const storageStatePath = `/tmp/docketkite-portal-transition-${randomUUID()}.json`;
   execFileSync(
     'node',
     [

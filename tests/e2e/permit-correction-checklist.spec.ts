@@ -13,7 +13,7 @@ import {
 } from '@playwright/test';
 
 const prisma = new PrismaClient();
-const CHECKLIST_EMAIL_CAPTURE_PATH = '/tmp/polsia-correction-checklist-email-capture.ndjson';
+const CHECKLIST_EMAIL_CAPTURE_PATH = '/tmp/docketkite-correction-checklist-email-capture.ndjson';
 const fixtureUserIds: string[] = [];
 const fixtureTeamIds: string[] = [];
 const fixtureContexts: BrowserContext[] = [];
@@ -36,7 +36,7 @@ interface SubscriptionStandIn {
 async function setSubscriptionState(email: string, state: SubscriptionStandIn) {
   const digest = createHash('sha256').update(email.toLowerCase()).digest('hex');
   await writeFile(
-    `/tmp/polsia-subscription-state-${digest}.json`,
+    `/tmp/docketkite-subscription-state-${digest}.json`,
     JSON.stringify(state),
     'utf8',
   );

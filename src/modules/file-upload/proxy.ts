@@ -29,7 +29,7 @@ const HTTP_PAYLOAD_TOO_LARGE = 413;
 const HTTP_SERVICE_UNAVAILABLE = 503;
 const RESPONSE_HEADERS = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' };
 /**
- * The app's 302 to a signed link: browser cache only, 300 s, under Polsia's
+ * The app's 302 to a signed link: browser cache only, 300 s, under storage's
  * shortest default link lifetime (600 s), so a cached redirect never points
  * to an expired link. The Referer would leak the app path to storage.
  */
@@ -72,7 +72,7 @@ export const DownloadAuthorization = {
 export type DownloadAuthorization =
   (typeof DownloadAuthorization)[keyof typeof DownloadAuthorization];
 
-/** Signed link options; only the ones given are sent, Polsia picks the rest. */
+/** Signed link options; only the ones given are sent; storage picks the rest. */
 export interface SignOptions {
   /** Link lifetime, 60 to 3600 s. Default: 600 s, 3600 s for video and audio. */
   ttlSeconds?: number;
@@ -82,7 +82,7 @@ export interface SignOptions {
   filename?: string;
 }
 
-/** Error envelope, same shape as Polsia's so the browser needs one parser. */
+/** Error envelope, same shape as storage so the browser needs one parser. */
 function failure(status: number, code: string, message: string): Response {
   return Response.json({ error: { code, message } }, { status, headers: RESPONSE_HEADERS });
 }
@@ -142,7 +142,7 @@ function platformTwin(origin: string): string | null {
 
 /**
  * Origins this app is served on: the baked public URL, its platform twin, and
- * the exact brand domains Polsia injects at deploy. Wildcards are ignored: every
+ * the exact brand domains injected at deploy. Wildcards are ignored: every
  * tenant shares `*.polsia.app`, so they would trust other companies' pages.
  */
 function allowedOrigins(request: Request): Set<string> {
@@ -235,8 +235,8 @@ export async function readUploadBody<T>(
 }
 
 /**
- * Permit letters are stored in Postgres. This app does not call Polsia storage
- * and does not read a Polsia API key. Callers get a not-configured response.
+ * Permit letters are stored in Postgres. This app does not call remote object storage
+ * and does not read a platform API key. Callers get a not-configured response.
  */
 async function relay(
   _path: string,
@@ -251,12 +251,12 @@ async function relay(
   );
 }
 
-/** Asks Polsia for a signed upload link. Replays the upstream status and body. */
+/** Asks storage for a signed upload link. Replays the upstream status and body. */
 export function mintUpload(input: UploadRequest): Promise<Response> {
   return relay(MINT_PATH, JSON.stringify(input), JSON_CONTENT_TYPE, MINT_TIMEOUT_MS);
 }
 
-/** Tells Polsia the bytes are in storage; Polsia verifies, registers and returns the file record. */
+/** Confirms the bytes are in storage; verifies, registers, and returns the file record. */
 export function confirmUpload(input: UploadConfirmRequest): Promise<Response> {
   return relay(CONFIRM_PATH, JSON.stringify(input), JSON_CONTENT_TYPE, CONFIRM_TIMEOUT_MS);
 }
@@ -268,7 +268,7 @@ export function isMultipartUpload(request: Request): boolean {
 
 /**
  * Kill-switch fallback: streams the browser's multipart body, boundary included,
- * to Polsia's classic upload. Polsia enforces types and sizes; the reply is the
+ * to classic upload. Storage enforces types and sizes; the reply is the
  * same `{success, file}` record as a confirm.
  */
 export async function relayMultipart(request: Request): Promise<Response> {
@@ -292,7 +292,7 @@ export function downloadOptionsOf(request: Request): SignOptions {
 }
 
 /**
- * Signed links are unused. This app does not read a Polsia API key.
+ * Signed links are unused. This app does not read a platform API key.
  * Null for every key, including an unknown one.
  */
 export function signedUrlOf(_key: string, _options: SignOptions): Promise<string | null> {

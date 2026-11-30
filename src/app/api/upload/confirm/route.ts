@@ -1,5 +1,5 @@
 // @polsia:framework-owned - DO NOT EDIT. Installed by polsia/modules/file-upload@0.3.1.
-// POST /api/upload/confirm: once the browser has PUT the bytes, asks Polsia to
+// POST /api/upload/confirm: once the browser has PUT the bytes, asks storage to
 // verify and register the upload. Returns the file record to persist.
 import 'server-only';
 import { UploadConfirmRequest } from '@/lib/contracts/file-upload';

@@ -106,7 +106,7 @@ async function createVerifiedCheckout(teamId: string, userId: string) {
 
 async function setSubscriptionState(email: string, active: boolean) {
   const digest = createHash('sha256').update(email.toLowerCase()).digest('hex');
-  const path = `/tmp/polsia-subscription-state-${digest}.json`;
+  const path = `/tmp/docketkite-subscription-state-${digest}.json`;
   subscriptionStatePaths.push(path);
   await writeFile(path, JSON.stringify({ active, unavailable: false }), 'utf8');
 }

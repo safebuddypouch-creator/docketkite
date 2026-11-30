@@ -1,4 +1,4 @@
-// @polsia:user-owned — local Postgres storage for permit letter bytes (no Polsia R2).
+// @polsia:user-owned — local Postgres storage for permit letter bytes (no external object store).
 import 'server-only';
 import { createHash, randomBytes } from 'node:crypto';
 import { prisma } from '@/lib/db';

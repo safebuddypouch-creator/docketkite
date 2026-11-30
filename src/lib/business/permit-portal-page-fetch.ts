@@ -1,4 +1,4 @@
-// @polsia:user-owned — fetch Florida Accela record pages without Polsia.
+// @polsia:user-owned — fetch Florida Accela record pages without a third-party page proxy.
 import 'server-only';
 import { OFFICIAL_FLORIDA_ACCELA_RECORD_URL_HINT } from '@/lib/business/florida-accela-agencies';
 import { getOfficialPermitPortalUrl } from '@/lib/contracts/permit';

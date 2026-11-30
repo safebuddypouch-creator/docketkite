@@ -46,7 +46,7 @@ function platformTwin(origin: string): string | null {
 
 /**
  * Origins this app is served on: the baked public URL, its platform twin, and
- * the exact brand domains Polsia injects at deploy. Wildcards are ignored: every
+ * the exact brand domains injected at deploy. Wildcards are ignored: every
  * tenant shares `*.polsia.app`, so they would trust other companies' pages.
  */
 function allowedOrigins(request: Request): Set<string> {

@@ -1,5 +1,5 @@
 // Cursor hosting build.
-// Next must compile when DATABASE_URL and Polsia/Better Auth secrets are unset.
+// Next must compile when DATABASE_URL and email/Better Auth secrets are unset.
 // When DATABASE_URL is present, apply committed SQL after the Next build.
 // Never db push, and never invent secret values.
 import { spawnSync } from 'node:child_process';

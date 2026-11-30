@@ -34,7 +34,7 @@ const sampledRecords = [
 async function createSignedInUser(browser: Browser, origin: string) {
   const email = `qa-tampa-sample-${randomUUID()}@example.test`;
   const password = `Qa-${randomUUID()}-9a`;
-  const storageStatePath = `/tmp/polsia-tampa-sample-${randomUUID()}.json`;
+  const storageStatePath = `/tmp/docketkite-tampa-sample-${randomUUID()}.json`;
   execFileSync(
     'node',
     [

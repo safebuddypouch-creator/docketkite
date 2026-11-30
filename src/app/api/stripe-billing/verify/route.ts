@@ -2,7 +2,7 @@
 //
 // GET /api/stripe-billing/verify?session_id=...
 // Public success-page verification route. It verifies the Stripe checkout
-// session against Polsia's company-payment records using server-only proxy env.
+// session against company-payment records using server-only billing env.
 
 import 'server-only';
 import { NextResponse } from 'next/server';

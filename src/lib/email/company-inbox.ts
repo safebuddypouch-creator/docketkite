@@ -1,5 +1,5 @@
 // @polsia:user-owned — company notification recipient.
-// The retired Polsia inbox is never a destination. No replacement address is invented.
+// The retired platform inbox is never a destination. No replacement address is invented.
 
 const RETIRED_INBOX = 'docketkite-8vdtwl@polsia.app';
 

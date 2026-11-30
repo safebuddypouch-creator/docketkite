@@ -1,6 +1,6 @@
 // @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/doc-parse@0.2.0. Drift = commit rejected.
 //
-// Sample answers of the Polsia docs proxy, for the app's tests. The proxy
+// Sample answers of the docs proxy, for the app's tests. The proxy
 // cannot be called while the app is built: test against these answers and
 // never invent another one. Ids and values are fake and the models are not
 // the live catalog (`listDocModels()` is). No env, no network: safe in any test.

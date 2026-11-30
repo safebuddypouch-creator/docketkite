@@ -23,7 +23,7 @@ vi.mock('@/lib/db', () => ({
 vi.mock('@/lib/stripe-billing/client', () => ({
   getSubscriptionStatus: mocks.getSubscriptionStatus,
 }));
-vi.mock('@/lib/env', () => ({ env: { POLSIA_OWNER_EMAIL: 'owner@example.test' } }));
+vi.mock('@/lib/env', () => ({ env: { DOCKETKITE_OWNER_EMAIL: 'owner@example.test' } }));
 
 import { TEAM_ACCESS_PRODUCT_KEY } from '@/lib/business/team-billing';
 import { OWNER_TESTING_TEAM_ID } from '@/lib/contracts/team';

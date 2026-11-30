@@ -5,7 +5,7 @@ import { PrismaClient } from '@prisma/client';
 import { expect, test, type BrowserContext, type Page, type TestInfo } from '@playwright/test';
 
 const prisma = new PrismaClient();
-const EMAIL_CAPTURE_PATH = '/tmp/polsia-permit-status-email-capture.ndjson';
+const EMAIL_CAPTURE_PATH = '/tmp/docketkite-permit-status-email-capture.ndjson';
 const fixtureUserIds: string[] = [];
 const fixtureTeamIds: string[] = [];
 const fixtureContexts: BrowserContext[] = [];
@@ -83,7 +83,7 @@ async function capturedEmails(projectName: string): Promise<CapturedEmail[]> {
 }
 
 async function rejectedEmails(projectName: string): Promise<CapturedEmail[]> {
-  const contents = await readFile('/tmp/polsia-permit-status-email-failures.ndjson', 'utf8').catch(
+  const contents = await readFile('/tmp/docketkite-permit-status-email-failures.ndjson', 'utf8').catch(
     (error: unknown) => {
       if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return '';
       throw error;

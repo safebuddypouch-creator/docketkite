@@ -1,6 +1,6 @@
 // @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/better-auth@0.13.1. Drift = commit rejected.
 // Protected core (db/secret/base URL, admin plugin, multi-host trusted origins, Google sign-in
-// through Polsia or the owner's client, with its multi-host base URL) + owner-admin grant, composed with the app's own databaseHooks. Configure auth
+// through Google or the owner's client, with its multi-host base URL) + owner-admin grant, composed with the app's own databaseHooks. Configure auth
 // in @/lib/auth-config (user-owned).
 
 import 'server-only';
@@ -15,13 +15,13 @@ import { env } from '@/lib/env';
 
 // Compose the owner-admin grant with the app's hooks — don't overwrite them.
 const appHooks = authConfig.databaseHooks;
-const ownerEmail = env.POLSIA_OWNER_EMAIL?.trim().toLowerCase();
+const ownerEmail = env.DOCKETKITE_OWNER_EMAIL?.trim().toLowerCase();
 
 // Multi-host auth: ONE build is served on <slug>.polsia.app, the <slug>.polsia.io
 // backup domain, and custom brand domains — each must pass better-auth's
-// Origin/CSRF check on sign-in/sign-up. The wildcards cover the Polsia serving
+// Origin/CSRF check on sign-in/sign-up. The wildcards cover the platform serving
 // domains (incl. any post-rename slug); BETTER_AUTH_TRUSTED_ORIGINS is injected
-// per-deploy by the Polsia backend with the company's active custom domains.
+// per-deploy by the backend with the company's active custom domains.
 // baseURL's own origin is always trusted implicitly. Framework-owned so an
 // app can't accidentally narrow it back to a single host.
 const customOrigins =
@@ -42,10 +42,10 @@ function trustedOrigins(request?: Request): string[] {
 const WILDCARD = '*';
 const HTTP_PROTOCOL = 'http:';
 
-/** Provider id of Google sign-in (Polsia broker or the owner's client); the button signs in with it. */
+/** Provider id of Google sign-in (broker or the owner's client); the button signs in with it. */
 const GOOGLE_PROVIDER_ID = 'google';
 /**
- * Google's redirect URI path under /api/auth: the one the Polsia broker accepts and owners
+ * Google's redirect URI path under /api/auth: the one the Google broker accepts and owners
  * registered in their Google client. better-auth 1.7 mounts the callback at `/callback/google`.
  */
 const GOOGLE_CALLBACK_PATH = `/oauth2/callback/${GOOGLE_PROVIDER_ID}`;
@@ -188,7 +188,7 @@ function googleSignIn() {
 }
 
 // Set by api/auth/[...all]/route.ts beside the partitioned cookies of a session
-// opened inside the Polsia dashboard preview. Direct visits never send it.
+// opened inside the dashboard preview. Direct visits never send it.
 const PREVIEW_MARKER_COOKIE = '__Host-polsia-preview';
 
 /**
@@ -263,7 +263,7 @@ function createAuth() {
         (async ({ user, url }) => {
           // Account creation does not depend on the email proxy. Skip the
           // message when that proxy is unset instead of failing the signup.
-          if (!env.POLSIA_EMAIL_PROXY_URL) return;
+          if (!env.DOCKETKITE_EMAIL_PROXY_URL) return;
           const href = url
             .replaceAll('&', '&amp;')
             .replaceAll('"', '&quot;')

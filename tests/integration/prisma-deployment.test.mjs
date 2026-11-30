@@ -46,7 +46,7 @@ function optIntoMigrations(directory) {
 }
 
 function fixture(t) {
-  const directory = mkdtempSync(path.join(tmpdir(), 'polsia-prisma-deployment-'));
+  const directory = mkdtempSync(path.join(tmpdir(), 'docketkite-prisma-deployment-'));
   const schema = `template_test_${randomUUID().replaceAll('-', '')}`;
   const url = new URL(databaseUrl);
   url.searchParams.set('schema', schema);

@@ -1,6 +1,6 @@
 // @polsia:framework-owned — DO NOT EDIT. Code installed by polsia/template-next@0.3.19.
 //
-// Visitor page views in Polsia's customer-app PostHog project: the SDK options of the
+// Visitor page views in the site PostHog project: the SDK options of the
 // framework tracker (src/components/polsia-posthog.tsx) and the capture policy every event
 // passes before it leaves the browser. Only the policy's events leave, with its properties:
 // no query string, no hash, no token in a path, no page title, location no finer than the
@@ -13,13 +13,13 @@ import type { CaptureResult, PostHogConfig } from 'posthog-js';
 export type PosthogCapture = {
   /** The shared customer-app project's public token: it can only add events. */
   token: string;
-  /** Polsia's ingestion origin, also allowed in the CSP `connect-src`. */
+  /** PostHog ingestion origin, also allowed in the CSP `connect-src`. */
   host: string;
-  /** This app's id in Polsia, the `app_id` of every event (`staging:123` outside production). */
+  /** This app's analytics id, the `app_id` of every event (`staging:123` outside production). */
   appId: string;
 };
 
-/** Token-bearing page routes of Polsia's modules: the secret path segment is masked. */
+/** Token-bearing page routes: the secret path segment is masked. */
 const SECRET_ROUTES: readonly RegExp[] = [/^(\/shop\/orders\/)[^/]+/, /^(\/downloads\/)[^/]+/];
 const MASKED_SEGMENT = '[token]';
 
@@ -28,7 +28,7 @@ const UTM_MAX_LENGTH = 200;
 
 /**
  * Bumped with every change to the capture policy below. Every event carries it as
- * `polsia_policy`, so an analysis across apps on different template versions knows which
+ * `capture_policy`, so an analysis across apps on different template versions knows which
  * properties an event can have.
  */
 export const CAPTURE_POLICY_VERSION = 1;
@@ -112,7 +112,7 @@ export function scrubUrl(value: string): string | null {
 
 /**
  * The `before_send` filter: the capture policy's events and properties only, scrubbed URLs and
- * masked paths, plus `app_id`, `polsia_policy` and, on a page view, `polsia_load`: `full` for
+ * masked paths, plus `app_id`, `capture_policy` and, on a page view, `page_load`: `full` for
  * the page load's first page view (the one the pixel counts too), `navigation` for each
  * client-side navigation the tracker sends after it. null drops the event.
  */
@@ -145,19 +145,19 @@ export function captureFilter(
       if (typeof value === 'string') properties[key] = value.slice(0, UTM_MAX_LENGTH);
     }
     properties.app_id = appId;
-    properties.polsia_policy = CAPTURE_POLICY_VERSION;
+    properties.capture_policy = CAPTURE_POLICY_VERSION;
     if (event.event === '$pageview') {
-      properties.polsia_load = fullLoadSent ? 'navigation' : 'full';
+      properties.page_load = fullLoadSent ? 'navigation' : 'full';
       fullLoadSent = true;
     }
-    // No $set / $set_once: Polsia sets no person property.
+    // No $set / $set_once: no person property is set.
     return { uuid: event.uuid, event: event.event, properties, timestamp: event.timestamp };
   };
 }
 
 /**
- * The SDK options. Persistence stays per origin, so sibling `*.polsia.app` apps never share a
- * visitor id (`polsia.app` is not on the Public Suffix List). The tracker sends page views
+ * The SDK options. Persistence stays per origin, so sibling apps on the same apex never share a
+ * visitor id across origins. The tracker sends page views
  * itself: the SDK's history patch serves only the first PostHog instance of a page. Nothing
  * else is captured and nothing is fetched from PostHog: no flags call, no remote config, no
  * extension script (the CSP's 'strict-dynamic' would not stop one).

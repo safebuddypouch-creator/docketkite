@@ -56,7 +56,7 @@ describe('direct Stripe checkout', () => {
     expect(mocks.create).not.toHaveBeenCalled();
   });
 
-  it('creates a hosted subscription session with the Stripe SDK and no Polsia call', async () => {
+  it('creates a hosted subscription session with the Stripe SDK and no platform billing proxy call', async () => {
     mocks.env.STRIPE_SECRET_KEY = 'sk_test_example';
     mocks.create.mockResolvedValue({
       id: 'cs_test_123',

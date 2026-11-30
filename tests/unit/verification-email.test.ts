@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/env', () => ({
-  env: { RESEND_API_KEY: 'test-resend-key', POLSIA_EMAIL_PROXY_URL: undefined },
+  env: { RESEND_API_KEY: 'test-resend-key', DOCKETKITE_EMAIL_PROXY_URL: undefined },
 }));
 vi.mock('@/lib/email/send', () => ({ sendEmail: vi.fn() }));
 

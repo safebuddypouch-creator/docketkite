@@ -12,8 +12,8 @@ import {
 } from '@/lib/polsia-posthog';
 
 const ENV = {
-  POLSIA_ANALYTICS_POSTHOG_HOST: 'https://ingest.example.com',
-  POLSIA_ANALYTICS_APP_ID: '4242',
+  DOCKETKITE_ANALYTICS_POSTHOG_HOST: 'https://ingest.example.com',
+  DOCKETKITE_ANALYTICS_APP_ID: '4242',
 };
 const CAPTURE = { token: 'phc_customerApps123', host: 'https://ingest.example.com', appId: '4242' };
 
@@ -35,7 +35,7 @@ describe('posthogCaptureFromEnv', () => {
   it.each(['staging:42', 'pr-11311:42', 'preview-srv-d4abc:42'])(
     'stays off for an environment-scoped app id (%s)',
     (appId) => {
-      expect(posthogCaptureFromEnv({ ...ENV, POLSIA_ANALYTICS_APP_ID: appId })).toBeNull();
+      expect(posthogCaptureFromEnv({ ...ENV, DOCKETKITE_ANALYTICS_APP_ID: appId })).toBeNull();
     },
   );
 
@@ -48,14 +48,14 @@ describe('posthogCaptureFromEnv', () => {
   );
 
   it.each([
-    ['POLSIA_ANALYTICS_POSTHOG_HOST', 'http://ingest.example.com'],
-    ['POLSIA_ANALYTICS_POSTHOG_HOST', 'https://ingest.example.com/e'],
-    ['POLSIA_ANALYTICS_POSTHOG_HOST', "https://ingest.example.com; script-src 'unsafe-inline'"],
-    ['POLSIA_ANALYTICS_APP_ID', 'abc'],
-    ['POLSIA_ANALYTICS_APP_ID', '0'],
-    ['POLSIA_ANALYTICS_APP_ID', 'Staging:42'],
-    ['POLSIA_ANALYTICS_APP_ID', ':42'],
-    ['POLSIA_ANALYTICS_APP_ID', 'pr 1:42'],
+    ['DOCKETKITE_ANALYTICS_POSTHOG_HOST', 'http://ingest.example.com'],
+    ['DOCKETKITE_ANALYTICS_POSTHOG_HOST', 'https://ingest.example.com/e'],
+    ['DOCKETKITE_ANALYTICS_POSTHOG_HOST', "https://ingest.example.com; script-src 'unsafe-inline'"],
+    ['DOCKETKITE_ANALYTICS_APP_ID', 'abc'],
+    ['DOCKETKITE_ANALYTICS_APP_ID', '0'],
+    ['DOCKETKITE_ANALYTICS_APP_ID', 'Staging:42'],
+    ['DOCKETKITE_ANALYTICS_APP_ID', ':42'],
+    ['DOCKETKITE_ANALYTICS_APP_ID', 'pr 1:42'],
   ])('is off when %s is malformed (%s)', (key, value) => {
     expect(posthogCaptureFromEnv({ ...ENV, [key]: value })).toBeNull();
   });
@@ -153,15 +153,15 @@ describe('captureFilter', () => {
         $prev_pageview_pathname: '/downloads/[token]',
         utm_source: 'n'.repeat(200),
         app_id: '4242',
-        polsia_policy: CAPTURE_POLICY_VERSION,
-        polsia_load: 'full',
+        capture_policy: CAPTURE_POLICY_VERSION,
+        page_load: 'full',
       },
     });
   });
 
   it('marks the first page view as the full load and the next ones as navigations', () => {
     const filter = captureFilter('4242');
-    const loads = [1, 2, 3].map(() => filter(pageview({}))?.properties.polsia_load);
+    const loads = [1, 2, 3].map(() => filter(pageview({}))?.properties.page_load);
     expect(loads).toEqual(['full', 'navigation', 'navigation']);
   });
 });

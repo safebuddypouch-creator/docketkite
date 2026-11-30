@@ -12,7 +12,7 @@ import { getTeamAccessState } from '@/lib/team-access';
 export const dynamic = 'force-dynamic';
 
 function isConfiguredOwner(user: SessionUser): boolean {
-  const configuredEmail = env.POLSIA_OWNER_EMAIL?.trim().toLowerCase();
+  const configuredEmail = env.DOCKETKITE_OWNER_EMAIL?.trim().toLowerCase();
   return Boolean(
     configuredEmail &&
       user.emailVerified &&

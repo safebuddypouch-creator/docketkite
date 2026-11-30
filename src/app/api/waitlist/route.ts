@@ -1,7 +1,7 @@
 // @polsia:user-owned
 //
 // POST /api/waitlist — plain REST route handler that writes a WaitlistEntry and
-// then surfaces it in the founder's Polsia dashboard, so a signup is actually
+// then surfaces it in the founder dashboard, so a signup is actually
 // SEEN by someone — and can be answered.
 // Lives under /api, which proxy.ts's matcher excludes (no CSP/nonce, not proxied).
 //
@@ -27,7 +27,7 @@ import { waitlistSchema } from '@/lib/waitlist/schema';
 
 export const dynamic = 'force-dynamic';
 
-/** Per-IP cap before Postgres write / email / Polsia submission fan-out. */
+/** Per-IP cap before Postgres write / email / submission fan-out. */
 const WAITLIST_MAX_PER_WINDOW = 5;
 const WAITLIST_WINDOW_MS = 15 * 60 * 1000;
 /** Shared cap so a rotated forwarding header cannot open a new bucket each time. */
@@ -91,7 +91,7 @@ export async function POST(req: Request) {
  *
  * Two paths, in order:
  *
- *  1. `recordSubmission` — the good one. Records the signup in the Polsia
+ *  1. `recordSubmission` — the good one. Records the signup in the
  *     dashboard as a message FROM the person who signed up, so it lands in the
  *     dashboard's waitlist view and the founder can REPLY to them.
  *  2. The email fallback, used only when step 1 recorded nothing (`recorded:
@@ -120,7 +120,7 @@ async function notifyCompany(email: string, submissionId: string) {
   }
 
   // Absent when the company has no inbox address yet — nothing to fall back to.
-  const to = companyNotificationInbox(env.POLSIA_COMPANY_EMAIL);
+  const to = companyNotificationInbox(env.DOCKETKITE_COMPANY_EMAIL);
   if (!to) return;
 
   try {

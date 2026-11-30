@@ -11,7 +11,7 @@ const fixtureUserIds: string[] = [];
 const fixtureContexts: BrowserContext[] = [];
 
 async function openSignedInPage(browser: Browser, origin: string) {
-  const storageStatePath = '/tmp/polsia-team-monitoring-auth.json';
+  const storageStatePath = '/tmp/docketkite-team-monitoring-auth.json';
   execFileSync(
     'node',
     [

@@ -15,7 +15,7 @@ const fixtureContexts: BrowserContext[] = [];
 async function setSubscriptionState(email: string, active: boolean) {
   const digest = createHash('sha256').update(email.toLowerCase()).digest('hex');
   await writeFile(
-    `/tmp/polsia-subscription-state-${digest}.json`,
+    `/tmp/docketkite-subscription-state-${digest}.json`,
     JSON.stringify({ active, unavailable: false }),
     'utf8',
   );
@@ -38,7 +38,7 @@ async function signIn(page: Page, origin: string, email: string, name: string) {
   if (!userId) throw new Error('Sign-up did not create a signed-in user.');
 
   const capturedVerification = async () => {
-    const contents = await readFile('/tmp/polsia-csv-export-emails.ndjson', 'utf8').catch(
+    const contents = await readFile('/tmp/docketkite-csv-export-emails.ndjson', 'utf8').catch(
       (error: unknown) => {
         if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return '';
         throw error;

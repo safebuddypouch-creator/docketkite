@@ -16,11 +16,11 @@ import { FileUploadError, type UploadedFile, uploadFile } from '@/modules/file-u
 export interface FileUploadFieldProps {
   /** Visible label. */
   label?: string;
-  /** Native `accept` list, e.g. "image/jpeg,image/png,image/webp". Never list HEIC: Polsia refuses it. */
+  /** Native `accept` list, e.g. "image/jpeg,image/png,image/webp". Never list HEIC: uploads refuse it. */
   accept?: string;
   /** Short help shown in the zone, e.g. "JPEG, PNG or WebP". */
   hint?: string;
-  /** Called once Polsia has registered the file. Persist `file.key` and `file.url`. */
+  /** Called once the file is registered. Persist `file.key` and `file.url`. */
   onUploaded: (file: UploadedFile) => void;
 }
 

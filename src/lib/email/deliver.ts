@@ -1,4 +1,4 @@
-// @polsia:user-owned — Resend delivery for product mail (no Polsia email proxy).
+// @polsia:user-owned — Resend delivery for product mail (no legacy email proxy).
 import 'server-only';
 import { env } from '@/lib/env';
 
@@ -27,7 +27,7 @@ export type DeliverEmailInput = {
 
 /**
  * Sends product email through Resend using the verified DocketKite domain.
- * Prefer this over the framework Polsia email proxy for all user-owned routes.
+ * Prefer this over the legacy email proxy for all user-owned routes.
  */
 export async function deliverEmail(input: DeliverEmailInput): Promise<{ id: string }> {
   if (!env.RESEND_API_KEY) throw new EmailDeliveryNotConfiguredError();

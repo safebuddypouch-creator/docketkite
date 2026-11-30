@@ -1,6 +1,6 @@
 // @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/web-search@0.2.0. Drift = commit rejected.
 //
-// Wire schemas for the Polsia web proxy (/api/v2/app-web/*). Safe to import
+// Wire schemas for the web proxy (/api/v2/app-web/*). Safe to import
 // from client components: zod only, no env, no secrets, no network.
 
 import { z } from 'zod';

@@ -38,7 +38,7 @@ export async function GET(request: Request) {
   return previewIframeResponse(request, await handler.GET(authRequest));
 }
 
-// The Polsia dashboard previews the app in a cross-site iframe, where browsers drop
+// The dashboard previews the app in a cross-site iframe, where browsers drop
 // SameSite=Lax cookies. auth-client.ts marks requests sent from that iframe (a custom
 // header, which only this app's own scripts can send); their cookies become
 // partitioned to the dashboard, a session separate from direct visits. The marker

@@ -1,6 +1,6 @@
 // @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/better-auth@0.13.0. Drift = commit rejected.
 //
-// "Continue with Google" through the Polsia Google sign-in broker or the owner's own Google
+// "Continue with Google" through Google sign-in (broker or the owner's own Google
 // client, with an "or" divider and the error that came back from Google (`?error=<code>` on
 // this page). Renders nothing until Google sign-in is enabled. Style it through `className`.
 'use client';
@@ -9,11 +9,13 @@ import { useEffect, useState } from 'react';
 import { authClient } from '@/lib/auth-client';
 
 /**
- * Set by Polsia when it enables Google sign-in, or by the owner's own Google client id.
+ * Set when Google sign-in is enabled, or by the owner's own Google client id.
  * Read literally so Next inlines them in the bundle.
  */
 const GOOGLE_SIGNIN_ENABLED = Boolean(
-  process.env.NEXT_PUBLIC_POLSIA_GOOGLE_SIGNIN || process.env.NEXT_PUBLIC_GOOGLE_SIGNIN_CLIENT_ID,
+  process.env.NEXT_PUBLIC_DOCKETKITE_GOOGLE_SIGNIN ||
+    process.env.NEXT_PUBLIC_POLSIA_GOOGLE_SIGNIN ||
+    process.env.NEXT_PUBLIC_GOOGLE_SIGNIN_CLIENT_ID,
 );
 
 /** Provider id registered by `src/lib/auth.ts`. */
@@ -59,7 +61,7 @@ function returnedError(): string | undefined {
 
 /**
  * Signs in with Google through `authClient.signIn.social` on the provider `google` registered by
- * `src/lib/auth.ts` (the Polsia broker or the owner's client). Place it in sign-in and sign-up forms.
+ * `src/lib/auth.ts` (broker or the owner's client). Place it in sign-in and sign-up forms.
  *
  *   <GoogleSignInButton callbackURL="/dashboard" />
  */

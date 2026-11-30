@@ -1,15 +1,15 @@
 // @polsia:framework-owned - DO NOT EDIT. Installed by polsia/modules/file-upload@0.3.1.
 // Browser side of the upload data plane:
 //
-//   browser --POST /api/upload {filename, mime_type, size}--> app --> Polsia
+//   browser --POST /api/upload {filename, mime_type, size}--> app --> storage
 //   browser <--{upload_id, upload_url, headers}-------------- app
 //   browser --PUT upload_url (file bytes)-------------------> storage
-//   browser --POST /api/upload/confirm {upload_id}----------> app --> Polsia
+//   browser --POST /api/upload/confirm {upload_id}----------> app --> storage
 //   browser <--{file: {key, url, ...}}----------------------- app
 //
 // Mint and PUT are never retried. Confirm is idempotent upstream, so a timeout,
 // a 5xx or `copy_unavailable` replays it with the SAME upload_id (bounded).
-// When Polsia answers `direct_upload_disabled` (kill switch), the file goes
+// When storage answers `direct_upload_disabled` (kill switch), the file goes
 // through the classic multipart upload instead, before any PUT.
 // uploadPrivateFile() takes the same path with `visibility: 'private'`.
 import {
@@ -56,7 +56,7 @@ const PERCENT_MAX = 100;
 const HTTP_SUCCESS_MIN = 200;
 const HTTP_SUCCESS_MAX = 299;
 const HTTP_SERVER_ERROR_MIN = 500;
-/** Longer than the app's own 90 s confirm timeout, so its 502 wins when Polsia hangs. */
+/** Longer than the app's own 90 s confirm timeout, so its 502 wins when storage hangs. */
 const CONFIRM_TIMEOUT_MS = 100_000;
 /** Wait before each confirm replay: 3 attempts in total. */
 const CONFIRM_RETRY_DELAYS_MS = [1_000, 3_000];
@@ -74,7 +74,7 @@ const MESSAGES: Record<FileUploadErrorCode, string> = {
   unknown: 'The upload failed. Please try again.',
 };
 
-/** Polsia error codes folded into the stable codes the UI branches on. */
+/** Storage error codes folded into the stable codes the UI branches on. */
 const UPSTREAM_CODES: Record<string, FileUploadErrorCode> = {
   file_too_large: 'file_too_large',
   invalid_file_type: 'invalid_file_type',
@@ -205,7 +205,7 @@ async function mint(file: File, visibility?: FileVisibility): Promise<UploadTick
   return ticket.data;
 }
 
-/** PUTs the bytes to the signed link with exactly the headers Polsia signed. Never retried. */
+/** PUTs the bytes to the signed link with exactly the headers that were signed. Never retried. */
 async function putFile(file: File, ticket: UploadTicket, onProgress?: UploadOptions['onProgress']) {
   const reply = await send('PUT', ticket.upload_url, file, ticket.headers, onProgress);
   if (!isSuccess(reply.status)) {
@@ -233,7 +233,7 @@ function toUploadedFile(reply: Reply): UploadedFile {
 function toPrivateFile(reply: Reply): PrivateFile {
   const confirmed = PrivateConfirmResponse.safeParse(receiptBody(reply));
   if (!confirmed.success) {
-    throw new FileUploadError('unknown', 'Polsia did not store the file privately.');
+    throw new FileUploadError('unknown', 'Storage did not store the file privately.');
   }
   const { key, filename, mime_type, size, created_at } = confirmed.data.file;
   return { key, filename, mime_type, size, created_at };
@@ -312,7 +312,7 @@ export async function uploadFile(file: File, options: UploadOptions = {}): Promi
  * Uploads one file to private storage: it has no URL, only short-lived signed
  * links served by `/api/files/<key>` once `authorizeDownload()` allows the
  * visitor. Persist `key` in the app's own model, owned by the uploading user.
- * Throws FileUploadError (`private_storage_unavailable` while Polsia has not
+ * Throws FileUploadError (`private_storage_unavailable` while storage has not
  * enabled private storage for this app).
  */
 export async function uploadPrivateFile(

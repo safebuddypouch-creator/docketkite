@@ -1,6 +1,6 @@
 // @polsia:framework-owned — DO NOT EDIT. Code installed by polsia/template-next@0.3.19.
 //
-// Visitor page views in Polsia's customer-app PostHog project, from the deploy-injected
+// Visitor page views in the site PostHog project, from the deploy-injected
 // token, ingestion origin and app id. The SDK loads after first paint on its own instance;
 // this component sends one page view when it starts and one per client-side navigation
 // (pathname change), so another PostHog in the app can never take them over. Independent of
@@ -14,9 +14,9 @@ import { useEffect, useRef } from 'react';
 import { type PosthogCapture, posthogOptions } from '@/lib/polsia-posthog';
 
 /** The SDK instance name: `posthog.init` keeps it apart from the default instance. */
-const INSTANCE = 'polsia';
+const INSTANCE = 'docketkite';
 
-export function PolsiaPosthog({ token, host, appId }: PosthogCapture) {
+export function SitePosthog({ token, host, appId }: PosthogCapture) {
   const pathname = usePathname();
   const client = useRef<PostHog | null>(null);
   /** The latest pathname, and the one the last page view was sent for. */

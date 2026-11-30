@@ -77,7 +77,7 @@ describe('home title block', () => {
   });
 });
 
-describe('retired Polsia inbox', () => {
+describe('retired platform inbox', () => {
   it('is not a mail destination and is not on the home page', () => {
     expect(companyNotificationInbox('docketkite-8vdtwl@polsia.app')).toBeUndefined();
     expect(companyNotificationInbox('  DocketKite-8vdtwl@polsia.app ')).toBeUndefined();

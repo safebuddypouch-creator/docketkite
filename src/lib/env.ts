@@ -12,20 +12,29 @@
 import { createEnv } from '@t3-oss/env-nextjs';
 import { z } from 'zod';
 
+/** Prefer DocketKite names; accept legacy POLSIA_* until secrets are rebound. */
+function envAlias(...names: string[]): string | undefined {
+  for (const name of names) {
+    const value = process.env[name];
+    if (value !== undefined && value !== '') return value;
+  }
+  return undefined;
+}
+
 export const env = createEnv({
   server: {
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     // D24: Prisma is the framework-native DB client. DATABASE_URL is
-    // injected by Polsia at deploy time (D23). The actual Postgres is
-    // provisioned by a separate Polsia service; this module ships the
+    // injected at deploy time (D23). The actual Postgres is
+    // provisioned separately; this module ships the
     // client only.
     DATABASE_URL: z.string().url(),
     // @polsia:slot env_vars_server start
     // Modules append additional server-side env vars here at install time.
     // @polsia:contrib email start
-    // Optional so the public homepage can render before Polsia email is configured.
-    POLSIA_EMAIL_PROXY_URL: z.string().url().optional(),
-    POLSIA_COMPANY_EMAIL: z.string().optional(),
+    // Optional so the public homepage can render before email is configured.
+    DOCKETKITE_EMAIL_PROXY_URL: z.string().url().optional(),
+    DOCKETKITE_COMPANY_EMAIL: z.string().optional(),
     // @polsia:contrib email end
     // @polsia:contrib better-auth start
     // Optional so the public homepage can render before Better Auth is configured.
@@ -33,24 +42,24 @@ export const env = createEnv({
     BETTER_AUTH_URL: z.string().url().optional(),
     BETTER_AUTH_TRUSTED_ORIGINS: z.string().optional(),
     // Optional. The site owner address. It does not grant access by itself.
-    POLSIA_OWNER_EMAIL: z.string().email().optional(),
+    DOCKETKITE_OWNER_EMAIL: z.string().email().optional(),
     // Optional. The owner types this once after sign-in. At least 12 characters.
-    POLSIA_OWNER_ACCESS_CODE: z.string().min(1).optional(),
+    DOCKETKITE_OWNER_ACCESS_CODE: z.string().min(1).optional(),
     // Optional. Resend sends verification mail when this key is set.
     RESEND_API_KEY: z.string().min(1).optional(),
     // Optional. OpenRouter extracts correction items from uploaded letters.
     OPENROUTER_API_KEY: z.string().min(1).optional(),
-    POLSIA_GOOGLE_SIGNIN_CLIENT_ID: z.string().min(1).optional(),
+    DOCKETKITE_GOOGLE_SIGNIN_CLIENT_ID: z.string().min(1).optional(),
     GOOGLE_SIGNIN_CLIENT_SECRET: z.string().min(1).optional(),
     // @polsia:contrib better-auth end
     // @polsia:contrib stripe-billing start
-    POLSIA_API_BASE_URL: z.string().url().default('https://polsia.com'),
+    DOCKETKITE_API_BASE_URL: z.string().url().optional(),
     // The account's own Stripe secret and webhook signing secret. Never a publishable key.
     STRIPE_SECRET_KEY: z.string().min(1).optional(),
     STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
     // @polsia:contrib stripe-billing end
     // @polsia:contrib file-upload start
-    POLSIA_R2_BASE_URL: z.string().url().optional(),
+    DOCKETKITE_R2_BASE_URL: z.string().url().optional(),
     // @polsia:contrib file-upload end
     // @polsia:contrib doc-parse start
     // @polsia:contrib doc-parse end
@@ -73,7 +82,7 @@ export const env = createEnv({
     // @polsia:slot env_vars_client start
     // Modules append NEXT_PUBLIC_* env vars here at install time.
     // @polsia:contrib better-auth start
-    NEXT_PUBLIC_POLSIA_GOOGLE_SIGNIN: z.string().optional(),
+    NEXT_PUBLIC_DOCKETKITE_GOOGLE_SIGNIN: z.string().optional(),
     NEXT_PUBLIC_GOOGLE_SIGNIN_CLIENT_ID: z.string().min(1).optional(),
     // @polsia:contrib better-auth end
     // @polsia:slot env_vars_client end
@@ -87,29 +96,38 @@ export const env = createEnv({
     // @polsia:slot env_runtime start
     // Modules append runtime-env entries here at install time.
     // @polsia:contrib email start
-    POLSIA_EMAIL_PROXY_URL: process.env.POLSIA_EMAIL_PROXY_URL,
-    POLSIA_COMPANY_EMAIL: process.env.POLSIA_COMPANY_EMAIL,
+    DOCKETKITE_EMAIL_PROXY_URL: envAlias('DOCKETKITE_EMAIL_PROXY_URL', 'POLSIA_EMAIL_PROXY_URL'),
+    DOCKETKITE_COMPANY_EMAIL: envAlias('DOCKETKITE_COMPANY_EMAIL', 'POLSIA_COMPANY_EMAIL'),
     // @polsia:contrib email end
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
     BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
     BETTER_AUTH_TRUSTED_ORIGINS: process.env.BETTER_AUTH_TRUSTED_ORIGINS,
-    POLSIA_OWNER_EMAIL: process.env.POLSIA_OWNER_EMAIL,
-    POLSIA_OWNER_ACCESS_CODE: process.env.POLSIA_OWNER_ACCESS_CODE,
+    DOCKETKITE_OWNER_EMAIL: envAlias('DOCKETKITE_OWNER_EMAIL', 'POLSIA_OWNER_EMAIL'),
+    DOCKETKITE_OWNER_ACCESS_CODE: envAlias(
+      'DOCKETKITE_OWNER_ACCESS_CODE',
+      'POLSIA_OWNER_ACCESS_CODE',
+    ),
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY,
-    POLSIA_GOOGLE_SIGNIN_CLIENT_ID: process.env.POLSIA_GOOGLE_SIGNIN_CLIENT_ID,
+    DOCKETKITE_GOOGLE_SIGNIN_CLIENT_ID: envAlias(
+      'DOCKETKITE_GOOGLE_SIGNIN_CLIENT_ID',
+      'POLSIA_GOOGLE_SIGNIN_CLIENT_ID',
+    ),
     GOOGLE_SIGNIN_CLIENT_SECRET: process.env.GOOGLE_SIGNIN_CLIENT_SECRET,
     // @polsia:contrib better-auth start
-    NEXT_PUBLIC_POLSIA_GOOGLE_SIGNIN: process.env.NEXT_PUBLIC_POLSIA_GOOGLE_SIGNIN,
+    NEXT_PUBLIC_DOCKETKITE_GOOGLE_SIGNIN: envAlias(
+      'NEXT_PUBLIC_DOCKETKITE_GOOGLE_SIGNIN',
+      'NEXT_PUBLIC_POLSIA_GOOGLE_SIGNIN',
+    ),
     NEXT_PUBLIC_GOOGLE_SIGNIN_CLIENT_ID: process.env.NEXT_PUBLIC_GOOGLE_SIGNIN_CLIENT_ID,
     // @polsia:contrib better-auth end
     // @polsia:contrib stripe-billing start
-    POLSIA_API_BASE_URL: process.env.POLSIA_API_BASE_URL,
+    DOCKETKITE_API_BASE_URL: envAlias('DOCKETKITE_API_BASE_URL', 'POLSIA_API_BASE_URL'),
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
     STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
     // @polsia:contrib stripe-billing end
     // @polsia:contrib file-upload start
-    POLSIA_R2_BASE_URL: process.env.POLSIA_R2_BASE_URL,
+    DOCKETKITE_R2_BASE_URL: envAlias('DOCKETKITE_R2_BASE_URL', 'POLSIA_R2_BASE_URL'),
     // @polsia:contrib file-upload end
     // @polsia:contrib doc-parse start
     // @polsia:contrib doc-parse end

@@ -1,6 +1,6 @@
 // @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/doc-parse@0.2.0. Drift = commit rejected.
 //
-// Wire schemas, presets and types for the Polsia docs proxy
+// Wire schemas, presets and types for the docs proxy
 // (/api/v2/app-docs/parse). Safe to import from client components: zod only,
 // no env, no secrets, no network.
 

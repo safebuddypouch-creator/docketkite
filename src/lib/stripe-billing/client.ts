@@ -1,3 +1,4 @@
+// @polsia:framework-owned — DO NOT EDIT. Billing client for this app.
 // Server-only billing against the account's own Stripe API.
 // Checkout, verification, and the customer portal use the official Stripe SDK.
 // Secrets are read from the environment and are never logged.
@@ -419,7 +420,7 @@ async function customerIdForEmail(stripe: Stripe, email: string): Promise<string
 }
 
 /**
- * Stripe delivers payment events to the webhook. This feed no longer calls Polsia.
+ * Stripe delivers payment events to the webhook. This feed no longer calls a billing proxy.
  * Callers that still poll receive an empty page so they do not contact another service.
  */
 export async function listPaymentEvents(

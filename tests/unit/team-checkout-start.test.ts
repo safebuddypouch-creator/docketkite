@@ -184,7 +184,7 @@ describe('team subscription checkout start', () => {
 
   it('reports a concrete billing authorization rejection during checkout creation', async () => {
     mocks.createCheckoutSession.mockRejectedValue(
-      new Error('Polsia billing API request failed: 401 authorization_failed'),
+      new Error('Billing API request failed: 401 authorization_failed'),
     );
 
     const response = await POST(post());

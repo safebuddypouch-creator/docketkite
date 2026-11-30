@@ -142,7 +142,7 @@ model PermitLetter {
   @@index([uploadedByUserId])
 }
 
-/// Local letter bytes stored in Postgres so uploads do not need Polsia R2.
+/// Local letter bytes stored in Postgres so uploads do not need an external object store.
 model StoredUpload {
   id            Int      @id @default(autoincrement())
   key           String   @unique

@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   }
 
   const isTestingWorkspace = team.id === OWNER_TESTING_TEAM_ID && team.ownerTesting;
-  const configuredOwnerEmail = env.POLSIA_OWNER_EMAIL?.trim().toLowerCase();
+  const configuredOwnerEmail = env.DOCKETKITE_OWNER_EMAIL?.trim().toLowerCase();
   const isConfiguredOwnerAdmin = Boolean(
     configuredOwnerEmail &&
       user.emailVerified &&

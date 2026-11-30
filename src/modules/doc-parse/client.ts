@@ -1,7 +1,7 @@
 // @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/doc-parse@0.2.0. Drift = commit rejected.
 //
 // Installed doc-parse helper. DocketKite letter extraction does not call it
-// and does not read a Polsia API key; extraction uses OpenRouter. This file
+// and does not read a platform API key; extraction uses OpenRouter. This file
 // deliberately does NOT import `server-only`: that marker
 // throws outside a React server bundle, which would break the cron use case
 // (`npx --yes tsx jobs/x.ts`). The browser guard below is its runtime
@@ -80,7 +80,7 @@ export class DocParseConfigurationError extends Error {
 /** Rollout flag off for this company. Surface it; NEVER fall back to an OCR SDK or a provider key. */
 export class DocParseNotEnabledError extends Error {
   constructor(
-    message = 'Document parsing is not enabled for this app yet. Ask Polsia support to enable it for the company.',
+    message = 'Document parsing is not enabled for this app yet. Ask support to enable it for the company.',
   ) {
     super(message);
     this.name = 'DocParseNotEnabledError';
@@ -163,7 +163,7 @@ export class DocParseError extends Error {
   readonly detail: string | null;
 
   constructor(status: number, code: string, detail: string | null = null) {
-    super(withDetail(`Polsia doc-parse API request failed: ${status} ${code}`.trim(), detail));
+    super(withDetail(`Doc-parse API request failed: ${status} ${code}`.trim(), detail));
     this.name = 'DocParseError';
     this.status = status;
     this.code = code;
@@ -171,8 +171,12 @@ export class DocParseError extends Error {
   }
 }
 
-function polsiaApiBaseUrl() {
-  return env.POLSIA_API_BASE_URL.replace(/\/+$/, '');
+function platformApiBaseUrl() {
+  const configured = env.DOCKETKITE_API_BASE_URL;
+  if (!configured) {
+    throw new Error('DOCKETKITE_API_BASE_URL is not configured');
+  }
+  return configured.replace(/\/+$/, '');
 }
 
 // Business errors are `{ ok: false, error: "<code>" }`; a 401 body is
@@ -239,7 +243,7 @@ async function send(url: string, init: RequestInit): Promise<Response> {
       );
     }
     throw new DocParseUnavailableError(
-      `Document parsing could not reach the Polsia proxy. ${RETRY_HINT}`,
+      `Document parsing could not reach the docs proxy. ${RETRY_HINT}`,
       { cause: error },
     );
   }
@@ -249,7 +253,7 @@ async function polsiaJson(
   path: string,
   init: { method: 'GET' | 'POST'; body?: Record<string, unknown> },
 ): Promise<unknown> {
-  const res = await send(`${polsiaApiBaseUrl()}${path}`, {
+  const res = await send(`${platformApiBaseUrl()}${path}`, {
     method: init.method,
     headers: {
       accept: 'application/json',
@@ -357,7 +361,7 @@ export async function listDocModels(): Promise<DocModelInfo[]> {
 }
 
 /**
- * Extracts a document through the Polsia proxy. Upload the file first and
+ * Extracts a document through the docs proxy. Upload the file first and
  * pass its URL. Call from a route handler or cron job, and show the fields to
  * a human before saving them.
  *

@@ -176,7 +176,7 @@ test('a signed-in user without a team can create one and reach its checkout', as
   expect(checkout?.status).toBe('pending');
   expect(checkout?.stripeSessionId).toBe(`cs_test_${checkout?.id}`);
   const checkoutRequest = JSON.parse(
-    await readFile(`/tmp/polsia-team-checkout-${team.id}.json`, 'utf8'),
+    await readFile(`/tmp/docketkite-team-checkout-${team.id}.json`, 'utf8'),
   ) as {
     amount?: number;
     recurring?: { interval?: string };
@@ -269,7 +269,7 @@ test('disabled hosted payments are shown and leave the team unpaid', async ({
   await page.getByRole('button', { name: 'Continue to checkout' }).click();
   await expect(
     page.getByText(
-      'Runtime payments are not enabled for this app yet. Ask the owner to finish Stripe onboarding on the Polsia dashboard Payments page, or contact Polsia support.',
+      'Runtime payments are not enabled for this app yet. Ask the owner to finish Stripe onboarding on the Payments page, or contact support.',
     ),
   ).toBeVisible();
   const checkout = await prisma.teamCheckout.findFirst({ where: { teamId: team.id } });
