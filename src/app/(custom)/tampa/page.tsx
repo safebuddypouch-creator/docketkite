@@ -131,7 +131,9 @@ export default function TampaCampaignPage() {
         <a className={styles.headerCta} href={TAMPA_SIGNUP_HREF}>
           Start free setup <ArrowIcon diagonal />
         </a>
-        <AuthNav />
+        <div className={styles.accountActions}>
+          <AuthNav />
+        </div>
       </header>
 
       <section className={styles.hero} aria-labelledby="tampa-hero-brand">

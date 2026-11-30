@@ -121,6 +121,18 @@
   height: 14px;
 }
 
+.accountActions {
+  flex: 0 0 auto;
+}
+
+.site .accountActions a {
+  color: #f7f3ea;
+}
+
+.site .accountActions a[data-auth-primary='true'] {
+  color: #f0c14b;
+}
+
 /* —— Full-bleed hero —— */
 .hero {
   position: relative;
@@ -387,6 +399,12 @@
   text-underline-offset: 3px;
 }
 
+.tampaCallout a svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
 .agencyBlock {
   margin-top: 36px;
 }
@@ -429,8 +447,26 @@
 }
 
 @media (max-width: 860px) {
-  .headerLinks {
+  .header {
+    width: calc(100% - 28px);
+    gap: 10px;
+  }
+
+  .headerLinks,
+  .accountActions {
     display: none;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .headerCta {
+    margin-left: auto;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .hero {
@@ -455,31 +491,31 @@
 
   .heroInner {
     max-width: none;
+    width: calc(100% - 28px);
   }
 
   .heroActions {
     flex-direction: column;
     align-items: flex-start;
   }
-}
 
-@media (max-width: 520px) {
-  .header {
-    width: calc(100% - 28px);
-  }
-
-  .heroInner,
   .panel,
   .footer {
     width: calc(100% - 28px);
   }
+}
 
+@media (max-width: 520px) {
   .heroBrand {
     font-size: 40px;
   }
 
   .buttonPrimary {
     width: 100%;
+  }
+
+  .tampaCallout {
+    padding: 16px;
   }
 }
 
