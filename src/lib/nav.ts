@@ -33,4 +33,5 @@ export const navItems: NavItem[] = [
   { label: 'Compare permit options', href: '/compare', group: 'primary', order: 2 },
   { label: 'Contact us', href: '/contact', group: 'primary', order: 3 },
   { label: 'FAQ', href: '/faq', group: 'footer', order: 0 },
+  { label: 'Tampa remodel permits', href: '/tampa', group: 'footer', order: 1 },
 ];

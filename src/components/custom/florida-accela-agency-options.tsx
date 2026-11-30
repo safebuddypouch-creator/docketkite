@@ -19,6 +19,10 @@ type FloridaAccelaAgencyOptionsProps = {
   variant?: 'page' | 'compact';
   id?: string;
   label?: string;
+  /** Pre-select an agency code in the dropdown (e.g. TAMPA). */
+  defaultAgencyCode?: string;
+  /** Emphasize one agency in the list (e.g. campaign landings). */
+  highlightAgencyCode?: string;
 };
 
 export function FloridaAccelaAgencyOptions({
@@ -30,7 +34,13 @@ export function FloridaAccelaAgencyOptions({
   variant = 'page',
   id = 'florida-accela-jurisdiction',
   label,
+  defaultAgencyCode,
+  highlightAgencyCode,
 }: FloridaAccelaAgencyOptionsProps) {
+  const normalizedDefault = defaultAgencyCode?.trim().toUpperCase() ?? '';
+  const normalizedHighlight = highlightAgencyCode?.trim().toUpperCase() ?? '';
+  const hasDefault = agencies.some((agency) => agency.code === normalizedDefault);
+
   function openSelectedPortal(code: string) {
     const agency = agencies.find((item) => item.code === code);
     if (!agency) return;
@@ -51,12 +61,14 @@ export function FloridaAccelaAgencyOptions({
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
             selectClassName,
           )}
-          defaultValue=""
+          defaultValue={hasDefault ? normalizedDefault : ''}
           onChange={(event) => {
             const code = event.target.value;
             if (!code) return;
             openSelectedPortal(code);
-            event.target.value = '';
+            if (!hasDefault) {
+              event.target.value = '';
+            }
           }}
         >
           <option value="" disabled>
@@ -80,21 +92,27 @@ export function FloridaAccelaAgencyOptions({
         )}
         aria-label="Supported Florida Accela counties and cities"
       >
-        {agencies.map((agency) => (
-          <li key={agency.code} className="min-w-0">
-            <a
-              className={cn(
-                'text-sm font-medium text-primary underline underline-offset-4 hover:no-underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                linkClassName,
-              )}
-              href={floridaAccelaPortalHomeUrl(agency.code)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {agency.name}
-            </a>
-          </li>
-        ))}
+        {agencies.map((agency) => {
+          const highlighted = agency.code === normalizedHighlight;
+          return (
+            <li key={agency.code} className="min-w-0">
+              <a
+                className={cn(
+                  'text-sm font-medium text-primary underline underline-offset-4 hover:no-underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  highlighted && 'font-bold text-foreground no-underline',
+                  linkClassName,
+                )}
+                href={floridaAccelaPortalHomeUrl(agency.code)}
+                target="_blank"
+                rel="noreferrer"
+                aria-current={highlighted ? 'true' : undefined}
+              >
+                {agency.name}
+                {highlighted ? ' · campaign focus' : ''}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

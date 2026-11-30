@@ -117,8 +117,8 @@ export function SiteNav() {
 
   const pathname = usePathname();
   if (hasOwnNavigation(pathname)) return null;
-  // The configured landing supplies its own header and footer.
-  if (pathname === '/') return null;
+  // The configured landing and campaign pages supply their own header and footer.
+  if (pathname === '/' || pathname === '/tampa') return null;
 
   // Exact match for the root; segment-boundary match for everything else so
   // '/blog' highlights on '/blog/post' but '/' never matches every route.
@@ -363,7 +363,7 @@ export function SiteFooter() {
   if (hasOwnNavigation(pathname)) return null;
 
   const footer = visibleItems('footer', isAuthenticated);
-  if (pathname === '/') return null;
+  if (pathname === '/' || pathname === '/tampa') return null;
   if (footer.length === 0) return null;
 
   return (
