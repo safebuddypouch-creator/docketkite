@@ -50,7 +50,16 @@ export const cspExtraSources: CspExtraSources = {
 };
 
 /** Package-level Next options (transpilePackages, experimental.optimizePackageImports, …). */
-export const userNextConfig: NextConfig = {};
+export const userNextConfig: NextConfig = {
+  // Legacy / mistyped team workspace URLs → the live dashboard workspace.
+  async redirects() {
+    return [
+      { source: '/team', destination: '/dashboard', permanent: false },
+      { source: '/teams', destination: '/dashboard', permanent: false },
+      { source: '/example', destination: '/', permanent: false },
+    ];
+  },
+};
 
 export type ConfigPlugin = (config: NextConfig) => NextConfig;
 

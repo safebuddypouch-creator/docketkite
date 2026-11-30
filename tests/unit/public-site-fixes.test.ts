@@ -91,6 +91,25 @@ describe('retired Polsia inbox', () => {
   });
 });
 
+describe('legacy path redirects', () => {
+  it('sends mistyped team and retired demo paths to live destinations', async () => {
+    const { userNextConfig } = await import('../../next.user-config');
+    const redirects = userNextConfig.redirects
+      ? await userNextConfig.redirects()
+      : [];
+    expect(redirects).toEqual(
+      expect.arrayContaining([
+        { source: '/team', destination: '/dashboard', permanent: false },
+        { source: '/teams', destination: '/dashboard', permanent: false },
+        { source: '/example', destination: '/', permanent: false },
+      ]),
+    );
+    expect(navItems.some((item) => item.href === '/team' || item.href === '/teams')).toBe(
+      false,
+    );
+  });
+});
+
 describe('signup validation response', () => {
   it('replaces the raw API message and leaves other responses', async () => {
     const raw = Response.json(

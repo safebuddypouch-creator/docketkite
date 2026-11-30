@@ -44,16 +44,64 @@ describe('example shared contract', () => {
 });
 
 describe('example route handler branches', () => {
-  it('GET is disabled for public launch', async () => {
-    const { GET } = await import('@/app/api/example/route');
-    const res = await GET();
-    expect(res.status).toBe(404);
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.sameOrigin.mockReturnValue(true);
   });
 
-  it('POST is disabled for public launch', async () => {
+  it('GET returns the example list envelope', async () => {
+    const { GET } = await import('@/app/api/example/route');
+    const res = await GET();
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body).toEqual({ items: expect.any(Array) });
+    expect(ExampleList.safeParse(body).success).toBe(true);
+  });
+
+  it('POST refuses cross-origin requests', async () => {
+    mocks.sameOrigin.mockReturnValue(false);
     const { POST } = await import('@/app/api/example/route');
-    const res = await POST();
-    expect(res.status).toBe(404);
+    const res = await POST(
+      new Request('http://localhost/api/example', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: 'Acme' }),
+      }),
+    );
+    expect(res.status).toBe(403);
+  });
+
+  it('POST creates an item and GET includes it', async () => {
+    const { GET, POST } = await import('@/app/api/example/route');
+    const created = await POST(
+      new Request('http://localhost/api/example', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', origin: 'http://localhost' },
+        body: JSON.stringify({ name: 'Acme' }),
+      }),
+    );
+    expect(created.status).toBe(201);
+    const item = await created.json();
+    expect(ExampleItem.safeParse(item).success).toBe(true);
+    expect(item.name).toBe('Acme');
+
+    const listed = await GET();
+    expect(listed.status).toBe(200);
+    const body = await listed.json();
+    expect(body.items.some((row: { id: string }) => row.id === item.id)).toBe(true);
+  });
+
+  it('POST returns field errors for an empty name', async () => {
+    const { POST } = await import('@/app/api/example/route');
+    const res = await POST(
+      new Request('http://localhost/api/example', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', origin: 'http://localhost' },
+        body: JSON.stringify({ name: '' }),
+      }),
+    );
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ errors: { name: 'Name is required' } });
   });
 });
 
