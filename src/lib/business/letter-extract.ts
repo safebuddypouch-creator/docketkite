@@ -33,6 +33,9 @@ const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
 const OPENROUTER_MODEL = 'openai/gpt-4o-mini';
 const LOCAL_DEFAULT_MODEL = 'llama3.1';
 
+/** Loopback-only default; extend via LETTER_EXTRACT_ALLOWED_HOSTS (comma-separated). */
+const DEFAULT_LETTER_EXTRACT_HOSTS = new Set(['127.0.0.1', 'localhost', '::1']);
+
 type ExtractProvider = {
   kind: 'local' | 'openrouter';
   baseUrl: string;
@@ -43,6 +46,32 @@ type ExtractProvider = {
 function trimEnv(value: string | undefined): string | undefined {
   const trimmed = value?.trim();
   return trimmed ? trimmed : undefined;
+}
+
+/** Reject SSRF via LETTER_EXTRACT_BASE_URL pointing at unexpected hosts. */
+export function assertAllowedLetterExtractBaseUrl(baseUrl: string): string {
+  let parsed: URL;
+  try {
+    parsed = new URL(baseUrl);
+  } catch {
+    throw new LetterExtractNotConfiguredError();
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new LetterExtractNotConfiguredError();
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (host === '169.254.169.254' || host === 'metadata.google.internal') {
+    throw new LetterExtractNotConfiguredError();
+  }
+  const extra = (trimEnv(process.env.LETTER_EXTRACT_ALLOWED_HOSTS) ?? '')
+    .split(',')
+    .map((part) => part.trim().toLowerCase())
+    .filter(Boolean);
+  const allowed = new Set([...DEFAULT_LETTER_EXTRACT_HOSTS, ...extra]);
+  if (!allowed.has(host)) {
+    throw new LetterExtractNotConfiguredError();
+  }
+  return normalizeOpenAiCompatibleBaseUrl(parsed.toString());
 }
 
 function openRouterApiKey(): string | undefined {
@@ -68,18 +97,23 @@ export function resolveLetterExtractProvider(): ExtractProvider | null {
   const localBase =
     trimEnv(env.LETTER_EXTRACT_BASE_URL) || trimEnv(process.env.LETTER_EXTRACT_BASE_URL);
   if (localBase) {
-    return {
-      kind: 'local',
-      baseUrl: normalizeOpenAiCompatibleBaseUrl(localBase),
-      model:
-        trimEnv(env.LETTER_EXTRACT_MODEL) ||
-        trimEnv(process.env.LETTER_EXTRACT_MODEL) ||
-        LOCAL_DEFAULT_MODEL,
-      apiKey:
-        trimEnv(env.LETTER_EXTRACT_API_KEY) ||
-        trimEnv(process.env.LETTER_EXTRACT_API_KEY) ||
-        'ollama',
-    };
+    try {
+      return {
+        kind: 'local',
+        baseUrl: assertAllowedLetterExtractBaseUrl(localBase),
+        model:
+          trimEnv(env.LETTER_EXTRACT_MODEL) ||
+          trimEnv(process.env.LETTER_EXTRACT_MODEL) ||
+          LOCAL_DEFAULT_MODEL,
+        apiKey:
+          trimEnv(env.LETTER_EXTRACT_API_KEY) ||
+          trimEnv(process.env.LETTER_EXTRACT_API_KEY) ||
+          'ollama',
+      };
+    } catch (error) {
+      // Disallowed host — do not fetch; fall through to OpenRouter or null.
+      if (!(error instanceof LetterExtractNotConfiguredError)) throw error;
+    }
   }
 
   const apiKey = openRouterApiKey();
