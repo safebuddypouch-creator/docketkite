@@ -1,0 +1,529 @@
+/* @polsia:user-owned — Meta Tampa campaign landing. */
+
+.site {
+  --ink: #1c1915;
+  --ink-soft: #3a342c;
+  --muted: #6b6458;
+  --line: #d3c7b4;
+  --paper: #e7dfd0;
+  --forest: #1e2a3a;
+  --forest-deep: #152033;
+  --lime: #f0c14b;
+  --rust: #b8430b;
+  --serif: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  background: var(--paper);
+}
+
+.site * {
+  box-sizing: border-box;
+}
+
+.site a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* —— Header —— */
+.header {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 18px 0;
+}
+
+.site .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f7f3ea;
+  white-space: nowrap;
+}
+
+.brandMark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: #f7f3ea;
+}
+
+.brandMark svg {
+  display: block;
+  width: 31px;
+  height: 31px;
+}
+
+.brandLight {
+  font-weight: 450;
+}
+
+.headerLinks {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.headerLinks a {
+  color: rgb(247 243 234 / 78%);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.headerLinks a:hover {
+  color: #f0c14b;
+}
+
+.headerCta {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 2px solid #f0c14b;
+  background: #f0c14b;
+  color: #1c1915;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.headerCta:hover {
+  background: transparent;
+  color: #f0c14b;
+}
+
+.headerCta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.accountActions {
+  flex: 0 0 auto;
+}
+
+.site .accountActions a {
+  color: #f7f3ea;
+}
+
+.site .accountActions a[data-auth-primary='true'] {
+  color: #f0c14b;
+}
+
+/* —— Full-bleed hero —— */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  padding: 110px 0 56px;
+  overflow: hidden;
+  color: #f7f3ea;
+  background: var(--forest-deep);
+}
+
+.heroAtmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heroSky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 70% 20%, rgb(240 193 75 / 18%), transparent 58%),
+    radial-gradient(ellipse 70% 50% at 15% 80%, rgb(184 67 11 / 22%), transparent 55%),
+    linear-gradient(165deg, #1a2433 0%, #152033 42%, #1c1915 100%);
+}
+
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgb(240 193 75 / 35%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(240 193 75 / 35%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black 35%, transparent 92%);
+}
+
+.heroScene {
+  position: absolute;
+  right: -4%;
+  bottom: 0;
+  width: min(78vw, 920px);
+  height: auto;
+  opacity: 0.92;
+}
+
+.heroDust {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(21 32 51 / 88%) 0%,
+    rgb(21 32 51 / 35%) 42%,
+    rgb(21 32 51 / 55%) 100%
+  );
+}
+
+.heroCaution {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, #1c1915 0 8px, #f0c14b 8px 16px);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+  max-width: 640px;
+}
+
+.heroBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  font-family: var(--serif);
+  font-size: clamp(42px, 8vw, 72px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.heroBrandMark {
+  display: grid;
+  width: clamp(44px, 7vw, 64px);
+  height: clamp(44px, 7vw, 64px);
+  place-items: center;
+  color: #f7f3ea;
+}
+
+.heroBrandMark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.heroBrandLight {
+  font-weight: 450;
+  color: #f0c14b;
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5.4vw, 54px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.heroLead {
+  margin: 18px 0 0;
+  max-width: 38ch;
+  color: rgb(247 243 234 / 82%);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+  margin-top: 28px;
+}
+
+.buttonPrimary {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 20px;
+  border: 2px solid #f0c14b;
+  background: var(--rust);
+  color: #fffaf5;
+  box-shadow: 4px 4px 0 #1c1915;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition:
+    background 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.buttonPrimary svg {
+  width: 16px;
+  height: 16px;
+}
+
+.buttonPrimary:hover {
+  background: #9a3412;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #1c1915;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f0c14b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.textLink > span {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 2px solid #f0c14b;
+  transition: background 0.18s ease;
+}
+
+.textLink svg {
+  width: 13px;
+  height: 13px;
+}
+
+.textLink:hover > span {
+  background: #f0c14b;
+  color: #1c1915;
+}
+
+/* —— Below fold —— */
+.panel {
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 64px 0 40px;
+}
+
+.panelEyebrow {
+  margin: 0 0 14px;
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.panel h2 {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.2vw, 46px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+}
+
+.panelLead {
+  margin: 16px 0 0;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.tampaCallout {
+  display: grid;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding: 18px 20px;
+  border: 2px solid var(--ink);
+  background: #f0c14b;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.tampaCallout strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tampaCallout p {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.tampaCallout a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tampaCallout a svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.agencyBlock {
+  margin-top: 36px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+  border-top: 2px solid var(--ink);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footerBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footerBrand svg {
+  width: 22px;
+  height: 22px;
+}
+
+.footer a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .header {
+    width: calc(100% - 28px);
+    gap: 10px;
+  }
+
+  .headerLinks,
+  .accountActions {
+    display: none;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .headerCta {
+    margin-left: auto;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .hero {
+    align-items: end;
+    padding: 100px 0 48px;
+  }
+
+  .heroScene {
+    right: -18%;
+    width: 120%;
+    opacity: 0.55;
+  }
+
+  .heroDust {
+    background: linear-gradient(
+      to top,
+      rgb(21 32 51 / 94%) 0%,
+      rgb(21 32 51 / 72%) 48%,
+      rgb(21 32 51 / 68%) 100%
+    );
+  }
+
+  .heroInner {
+    max-width: none;
+    width: calc(100% - 28px);
+  }
+
+  .heroActions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .panel,
+  .footer {
+    width: calc(100% - 28px);
+  }
+}
+
+@media (max-width: 520px) {
+  .heroBrand {
+    font-size: 40px;
+  }
+
+  .buttonPrimary {
+    width: 100%;
+  }
+
+  .tampaCallout {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buttonPrimary,
+  .headerCta,
+  .headerLinks a,
+  .textLink > span {
+    transition: none;
+  }
+}

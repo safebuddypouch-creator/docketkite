@@ -37,6 +37,8 @@ export const llmsConfig: LlmsConfig = {
     'DocketKite is for residential remodeling teams checking Florida Accela Building permits. A team member starts each check of a linked public Accela record from a supported Florida agency. DocketKite stores that publicly visible record status. Checks are not scheduled, do not read applicant-only files, and do not send SMS. Background monitoring is unavailable.',
   pageDescriptions: {
     '/': 'Overview of on-demand State of Florida Accela permit checks for remodeling teams.',
+    '/tampa':
+      'Meta Tampa campaign landing for City of Tampa Accela remodel permit tracking, with signup UTM parameters.',
     '/pricing':
       'Shared 30-day setup window and the $299 per month team subscription. Permit records and PDF downloads require a verified active subscription.',
     '/compare':
