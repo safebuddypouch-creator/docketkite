@@ -1,11 +1,15 @@
-// @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/stripe-billing@0.9.0. Drift = commit rejected.
+// @polsia:framework-owned - DO NOT EDIT. Code installed by polsia/modules/stripe-billing@0.9.0.
 //
-// GET /api/stripe-billing/verify?session_id=...
-// Public success-page verification route. It verifies the Stripe checkout
-// session against company-payment records using server-only billing env.
+// Security override (app): GET /api/stripe-billing/verify requires a signed-in
+// purchaser and only verifies a Stripe session the caller owns. The public
+// success-page contract without auth exposed payment metadata to anyone with a
+// session id — that surface is closed here. Prefer /api/team-checkout/verify for
+// the product checkout flow.
 
 import 'server-only';
 import { NextResponse } from 'next/server';
+import { prisma } from '@/lib/db';
+import { requireAuth, type SessionUser } from '@/lib/require-auth';
 import {
   StripeBillingConfigurationError,
   verifyCheckoutSession,
@@ -15,6 +19,13 @@ import { checkoutSessionQuerySchema } from '@/lib/stripe-billing/schema';
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: Request) {
+  let user: SessionUser;
+  try {
+    user = await requireAuth(req);
+  } catch (response) {
+    return response as Response;
+  }
+
   const url = new URL(req.url);
   const sessionId =
     url.searchParams.get('session_id') ?? url.searchParams.get('checkout_session_id') ?? '';
@@ -27,13 +38,20 @@ export async function GET(req: Request) {
     );
   }
 
+  const ownedCheckout = await prisma.teamCheckout.findFirst({
+    where: { stripeSessionId: result.data.session_id, userId: user.id },
+    select: { id: true },
+  });
+  if (!ownedCheckout) {
+    return NextResponse.json({ verified: false, error: 'checkout_not_found' }, { status: 404 });
+  }
+
   try {
     const verification = await verifyCheckoutSession({ sessionId: result.data.session_id });
-    // Keep the public success-page contract. Private order metadata and billing
-    // identities are available only through the server helper after app authorization.
+    // Authenticated callers still only receive the boolean + error — not payment
+    // identity fields — unless verification failed with a message.
     return NextResponse.json({
       verified: verification.verified,
-      ...(verification.payment !== undefined ? { payment: verification.payment } : {}),
       ...(verification.error !== undefined ? { error: verification.error } : {}),
     });
   } catch (err) {

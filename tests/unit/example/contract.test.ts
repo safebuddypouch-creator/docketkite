@@ -47,11 +47,24 @@ describe('example route handler branches', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.sameOrigin.mockReturnValue(true);
+    mocks.requireAuth.mockResolvedValue({
+      id: 'user-1',
+      name: 'Ada',
+      email: 'ada@example.test',
+      role: 'user',
+    });
   });
 
-  it('GET returns the example list envelope', async () => {
+  it('GET returns 401 when unauthenticated', async () => {
+    mocks.requireAuth.mockRejectedValue(Response.json({ error: 'Unauthorized' }, { status: 401 }));
     const { GET } = await import('@/app/api/example/route');
-    const res = await GET();
+    const res = await GET(new Request('http://localhost/api/example'));
+    expect(res.status).toBe(401);
+  });
+
+  it('GET returns the example list envelope for a signed-in caller', async () => {
+    const { GET } = await import('@/app/api/example/route');
+    const res = await GET(new Request('http://localhost/api/example'));
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body).toEqual({ items: expect.any(Array) });
@@ -85,7 +98,7 @@ describe('example route handler branches', () => {
     expect(ExampleItem.safeParse(item).success).toBe(true);
     expect(item.name).toBe('Acme');
 
-    const listed = await GET();
+    const listed = await GET(new Request('http://localhost/api/example'));
     expect(listed.status).toBe(200);
     const body = await listed.json();
     expect(body.items.some((row: { id: string }) => row.id === item.id)).toBe(true);
@@ -118,9 +131,7 @@ describe('example-secure route handler branches', () => {
   });
 
   it('GET returns 401 when unauthenticated', async () => {
-    mocks.requireAuth.mockRejectedValue(
-      Response.json({ error: 'Unauthorized' }, { status: 401 }),
-    );
+    mocks.requireAuth.mockRejectedValue(Response.json({ error: 'Unauthorized' }, { status: 401 }));
     const { GET } = await import('@/app/api/example-secure/route');
     const res = await GET(new Request('http://localhost/api/example-secure'));
     expect(res.status).toBe(401);

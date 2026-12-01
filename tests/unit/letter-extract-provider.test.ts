@@ -49,6 +49,26 @@ test('resolveLetterExtractProvider prefers local base URL over OpenRouter', asyn
   });
 });
 
+test('resolveLetterExtractProvider rejects non-allowlisted extract hosts', async () => {
+  process.env.LETTER_EXTRACT_BASE_URL = 'http://169.254.169.254/latest';
+  process.env.OPENROUTER_API_KEY = 'sk-or-fallback';
+  const { resolveLetterExtractProvider } = await loadExtract();
+  expect(resolveLetterExtractProvider()).toEqual({
+    kind: 'openrouter',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    model: 'openai/gpt-4o-mini',
+    apiKey: 'sk-or-fallback',
+  });
+});
+
+test('assertAllowedLetterExtractBaseUrl accepts allowlisted extra hosts', async () => {
+  process.env.LETTER_EXTRACT_ALLOWED_HOSTS = 'ollama.internal.example';
+  const { assertAllowedLetterExtractBaseUrl } = await loadExtract();
+  expect(assertAllowedLetterExtractBaseUrl('https://ollama.internal.example:11434')).toBe(
+    'https://ollama.internal.example:11434/v1',
+  );
+});
+
 test('resolveLetterExtractProvider falls back to OpenRouter when local unset', async () => {
   process.env.OPENROUTER_API_KEY = 'sk-or-test';
   const { resolveLetterExtractProvider } = await loadExtract();

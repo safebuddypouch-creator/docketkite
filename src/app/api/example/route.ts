@@ -1,8 +1,8 @@
-// @polsia:user-owned — reference route handler. Copy this shape for real
-// resources, then delete the example route.
+// @polsia:user-owned — reference route handler. Auth-gated demo store only.
 import 'server-only';
 import { NextResponse } from 'next/server';
 import { ExampleCreate, ExampleItem, ExampleList } from '@/lib/contracts/example';
+import { requireAuth, type SessionUser } from '@/lib/require-auth';
 import { sameOrigin } from '@/lib/same-origin';
 // DB seam — uncomment to read/write via the server-only Prisma singleton:
 // import { prisma } from '@/lib/db';
@@ -12,7 +12,15 @@ export const dynamic = 'force-dynamic';
 /** Process-local demo store so GET reflects POSTs in the same instance. */
 const demoItems: ExampleItem[] = [];
 
-export async function GET() {
+export async function GET(req: Request) {
+  let user: SessionUser;
+  try {
+    user = await requireAuth(req);
+  } catch (response) {
+    return response as Response;
+  }
+  void user;
+
   // const items = await prisma.example.findMany();
   // Validate responses against the same contract the client parses.
   const payload = ExampleList.parse({ items: demoItems });
@@ -23,6 +31,14 @@ export async function POST(req: Request) {
   if (!sameOrigin(req)) {
     return NextResponse.json({ error: 'forbidden_origin' }, { status: 403 });
   }
+
+  let user: SessionUser;
+  try {
+    user = await requireAuth(req);
+  } catch (response) {
+    return response as Response;
+  }
+  void user;
 
   try {
     const parsed = ExampleCreate.safeParse(await req.json());
