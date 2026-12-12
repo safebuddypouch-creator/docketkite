@@ -4,6 +4,7 @@ import { AuthNav } from '@/components/custom/auth-nav';
 import { BrandMark } from '@/components/custom/brand-mark';
 import { FloridaAccelaAgencyOptions } from '@/components/custom/florida-accela-agency-options';
 import { Reveal } from '@/components/custom/motion-kit/reveal';
+import { VisitCountLabel } from '@/components/custom/site-visit-counter';
 import { WaitlistForm } from '@/components/custom/waitlist-form';
 import { siteDescription, siteName } from '@/lib/brand';
 import { publicSocialImage, publicUrl } from '@/lib/public-origin';
@@ -467,7 +468,10 @@ export default function HomePage() {
         <a href="/contact" className={styles.footerEmail}>
           Contact us <ArrowIcon diagonal />
         </a>
-        <span className={styles.copyright}>© {new Date().getFullYear()} DocketKite</span>
+        <span className={styles.copyright}>
+          © {new Date().getFullYear()} DocketKite
+          <VisitCountLabel className={styles.visitCount} prefix=" · " />
+        </span>
       </footer>
     </main>
   );

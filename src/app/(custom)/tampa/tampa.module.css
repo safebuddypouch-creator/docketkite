@@ -446,6 +446,17 @@
   text-underline-offset: 3px;
 }
 
+.footerMeta {
+  color: var(--muted);
+}
+
+.visitCount {
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 @media (max-width: 860px) {
   .header {
     width: calc(100% - 28px);

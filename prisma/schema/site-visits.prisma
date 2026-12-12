@@ -1,0 +1,10 @@
+// @polsia:user-owned — singleton counter for public marketing page views.
+// Datasource + generator live in prisma/schema/_base.prisma. Do NOT redeclare them here.
+
+model SiteVisitCounter {
+  id        String   @id @db.VarChar(32)
+  count     Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@map("site_visit_counter")
+}

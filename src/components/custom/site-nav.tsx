@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';
 import { AuthNav } from '@/components/custom/auth-nav';
+import { VisitCountLabel } from '@/components/custom/site-visit-counter';
 import { ThemeToggle } from '@/components/custom/theme-toggle';
 import { Button } from '@/components/ui/button';
 import {
@@ -369,16 +370,16 @@ export function SiteFooter() {
   return (
     <footer className="border-t-2 border-foreground bg-card">
       <div className="dk-caution" aria-hidden="true" />
-      <nav
-        aria-label="Footer"
-        className="mx-auto flex max-w-screen-xl flex-wrap items-center gap-1 px-4 py-6 text-sm"
-      >
-        {footer.map((item) => (
-          <Button key={item.href} asChild variant="link" size="sm">
-            <Link href={item.href}>{item.label}</Link>
-          </Button>
-        ))}
-      </nav>
+      <div className="mx-auto flex max-w-screen-xl flex-wrap items-center justify-between gap-3 px-4 py-6">
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-1 text-sm">
+          {footer.map((item) => (
+            <Button key={item.href} asChild variant="link" size="sm">
+              <Link href={item.href}>{item.label}</Link>
+            </Button>
+          ))}
+        </nav>
+        <VisitCountLabel className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground" />
+      </div>
     </footer>
   );
 }
