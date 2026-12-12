@@ -50,6 +50,7 @@ export const env = createEnv({
     // Optional. OpenRouter extracts correction items from uploaded letters.
     OPENROUTER_API_KEY: z.string().min(1).optional(),
     DOCKETKITE_GOOGLE_SIGNIN_CLIENT_ID: z.string().min(1).optional(),
+    // Optional local Google OAuth only — not bound as an app secret. Unset = Google sign-in off.
     GOOGLE_SIGNIN_CLIENT_SECRET: z.string().min(1).optional(),
     // @polsia:contrib better-auth end
     // @polsia:contrib stripe-billing start
