@@ -24,6 +24,12 @@ Required in production: `DATABASE_URL`, `NEXT_PUBLIC_APP_URL`, plus auth/billing
 secrets as configured. Owner bootstrap reads `DOCKETKITE_OWNER_EMAIL` /
 `DOCKETKITE_OWNER_ACCESS_CODE` (legacy `POLSIA_OWNER_*` still accepted).
 
+Not bound as app secrets (site runs without them; features stay off or use
+local/mock fallbacks): `GOOGLE_SIGNIN_CLIENT_SECRET`, `POLSIA_API_KEY`,
+`POLSIA_API_TOKEN`, `POLSIA_ANALYTICS_POSTHOG_TOKEN` (and any `DOCKETKITE_*`
+renames of those). Google sign-in stays optional when a local client secret is
+set; product paths no longer read the three Polsia API/analytics tokens.
+
 ## Scripts
 
 | Command | Purpose |
