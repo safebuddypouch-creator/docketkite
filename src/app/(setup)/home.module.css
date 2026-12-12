@@ -1296,6 +1296,12 @@
   color: #8a8174;
   font-size: 8px;
 }
+.visitCount {
+  color: #8a8174;
+  font-size: inherit;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 
 .site :focus-visible {
   outline: 3px solid #b8430b;

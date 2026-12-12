@@ -4,6 +4,7 @@ import { AuthNav } from '@/components/custom/auth-nav';
 import { BrandMark } from '@/components/custom/brand-mark';
 import { FloridaAccelaAgencyOptions } from '@/components/custom/florida-accela-agency-options';
 import { Reveal } from '@/components/custom/motion-kit/reveal';
+import { VisitCountLabel } from '@/components/custom/site-visit-counter';
 import { siteName } from '@/lib/brand';
 import { floridaAccelaPortalHomeUrl } from '@/lib/business/florida-accela-agencies';
 import { publicSocialImage, publicUrl } from '@/lib/public-origin';
@@ -213,7 +214,10 @@ export default function TampaCampaignPage() {
           {' · '}
           <a href="/">Main site</a>
         </p>
-        <span>© {new Date().getFullYear()} DocketKite</span>
+        <span className={styles.footerMeta}>
+          © {new Date().getFullYear()} DocketKite
+          <VisitCountLabel className={styles.visitCount} prefix=" · " />
+        </span>
       </footer>
     </main>
   );
